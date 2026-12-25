@@ -6,8 +6,10 @@
 
 // Metadata generation
 export {
+  SITEMAP_LOCALES,
   generateBaseMetadata,
   generateToolMetadata,
+  generateRootHomeMetadata,
   generateHomeMetadata,
   generateToolsListMetadata,
   generateCategoryMetadata,
@@ -23,10 +25,12 @@ export {
   generateDisclaimerMetadata,
   generatePressMetadata,
   generateContactMetadata,
+  getRootCanonicalUrl,
   getCanonicalUrl,
   getAlternateUrls,
   getOpenGraphLocale,
   validateMetadata,
+  type SitemapLocale,
   type BaseMetadataOptions,
   type PageMetadataOptions,
   type ToolMetadataOptions,
@@ -34,6 +38,7 @@ export {
 
 // Structured data generation
 export {
+  generateWebApplicationSchema,
   generateSoftwareApplicationSchema,
   generateFAQPageSchema,
   generateWebSiteSchema,
@@ -45,6 +50,7 @@ export {
   serializeStructuredData,
   validateSoftwareApplicationSchema,
   validateFAQPageSchema,
+  type WebApplicationSchema,
   type SoftwareApplicationSchema,
   type FAQPageSchema,
   type WebSiteSchema,

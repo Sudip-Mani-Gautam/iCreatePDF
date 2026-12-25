@@ -1,18 +1,28 @@
-# Apache .htaccess configuration for PDFCraft static export
+# Apache .htaccess configuration for iCreatePDF static export
+
+# Prevent Apache mod_dir from adding trailing slashes when a directory and .html file share a name
+DirectorySlash Off
 
 # Enable rewrite engine
 RewriteEngine On
 
-# Handle trailing slash routing (matches Next.js trailingSlash: true config)
-RewriteCond %{REQUEST_FILENAME} -d
-RewriteCond %{REQUEST_URI} !/$
-RewriteRule ^(.*)$ /$1/ [R=301,L]
+# 1. Redirect www -> non-www (301)
+RewriteCond %{HTTP_HOST} ^www\.icreatepdf\.com$ [NC]
+RewriteRule ^(.*)$ https://icreatepdf.com/$1 [R=301,L]
 
-# Serve HTML files without extension
-RewriteCond %{REQUEST_FILENAME} !-f
+# 2. Redirect legacy /home and /home/ -> / (301)
+RewriteRule ^home/?$ / [R=301,L]
+
+# 3. Redirect trailing slash -> no trailing slash (301, except root / and static asset directories without a sibling .html)
+RewriteCond %{REQUEST_URI} ^/(.+)/$
+RewriteCond %{DOCUMENT_ROOT}/%1.html -f [OR]
 RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# 4. Serve extensionless routes from pre-rendered .html files (matches Next.js trailingSlash: false)
+RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME}.html -f
-RewriteRule ^([^\.]+)$ $1.html [NC,L]
+RewriteRule ^(.+)$ $1.html [L]
 
 # ==========================================
 # MIME Type Configuration

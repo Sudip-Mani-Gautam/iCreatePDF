@@ -118,8 +118,8 @@ const nextConfig = {
     },
   },
 
-  // Trailing slash for static hosting compatibility
-  trailingSlash: true,
+  // Clean URLs without trailing slashes (matches canonical URLs and sitemap)
+  trailingSlash: false,
 
   // Strict mode for better development experience
   reactStrictMode: true,

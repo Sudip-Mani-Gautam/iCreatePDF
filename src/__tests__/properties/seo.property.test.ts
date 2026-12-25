@@ -148,22 +148,27 @@ describe('SEO Property Tests', () => {
               description: 'Test description',
             });
             
-            // Check canonical URL
+            // Check canonical URL (no trailing slash)
             expect(metadata.alternates?.canonical).toBeTruthy();
-            expect(metadata.alternates?.canonical).toContain(locale);
+            expect(metadata.alternates?.canonical).toContain(`/${locale}`);
+            expect(metadata.alternates?.canonical).not.toMatch(/\/$/);
             
-            // Check alternate language URLs
+            // Check alternate language URLs (primary en + ne, self-reference, x-default)
             expect(metadata.alternates?.languages).toBeDefined();
             const languages = metadata.alternates?.languages as Record<string, string>;
             
-            // All locales should be present
-            for (const loc of locales) {
-              expect(languages[loc]).toBeTruthy();
-              expect(languages[loc]).toContain(loc);
-            }
+            expect(languages['en']).toBeTruthy();
+            expect(languages['ne']).toBeTruthy();
+            expect(languages[locale]).toBeTruthy();
+            expect(languages[locale]).toContain(`/${locale}`);
             
             // x-default should be present
             expect(languages['x-default']).toBeTruthy();
+            if (path === '') {
+              expect(languages['x-default']).toBe('https://icreatepdf.com/');
+            } else {
+              expect(languages['x-default']).toContain('/en');
+            }
             
             return true;
           }
@@ -361,20 +366,18 @@ describe('SEO Property Tests', () => {
       );
     });
 
-    it('getAlternateUrls includes all locales', () => {
+    it('getAlternateUrls includes primary locales (en, ne) and x-default', () => {
       const path = '/tools/merge-pdf';
       const alternates = getAlternateUrls(path);
       
-      // All locales should be present
-      for (const locale of locales) {
-        expect(alternates[locale]).toBeTruthy();
-        expect(alternates[locale]).toContain(locale);
-        expect(alternates[locale]).toContain(path);
-      }
-      
-      // x-default should be present
-      expect(alternates['x-default']).toBeTruthy();
-      expect(alternates['x-default']).toContain('en');
+      expect(alternates['en']).toBe('https://icreatepdf.com/en/tools/merge-pdf');
+      expect(alternates['ne']).toBe('https://icreatepdf.com/ne/tools/merge-pdf');
+      expect(alternates['x-default']).toBe('https://icreatepdf.com/en/tools/merge-pdf');
+
+      const homeAlternates = getAlternateUrls('');
+      expect(homeAlternates['en']).toBe('https://icreatepdf.com/en');
+      expect(homeAlternates['ne']).toBe('https://icreatepdf.com/ne');
+      expect(homeAlternates['x-default']).toBe('https://icreatepdf.com/');
     });
   });
 });

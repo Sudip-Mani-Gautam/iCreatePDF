@@ -1,12 +1,12 @@
-﻿{
+{
   "metadata": {
     "home": {
-      "title": "iCreatePDF - Professional PDF Tools",
-      "description": "Free, Private & Browser-Based. Merge, split, compress, and edit PDF files online without uploading to servers."
+      "title": "Free Online PDF Tools — Merge, Compress & Convert, No Upload | iCreatePDF",
+      "description": "132 free PDF tools that run in your browser — merge, compress, split, convert and edit PDFs with zero uploads, no sign-up and no watermarks."
     },
     "tools": {
-      "title": "All PDF Tools",
-      "description": "Browse all 67+ professional PDF tools. Merge, split, compress, convert, edit, and secure your PDF files for free."
+      "title": "All Free PDF Tools Online — No Upload, No Sign-Up | iCreatePDF",
+      "description": "Browse 132 free PDF tools to merge, compress, split, convert, edit and sign PDFs online. 100% private — files are processed in your browser, never uploaded."
     },
     "about": {
       "title": "About",
@@ -1022,7 +1022,7 @@
       "general": {
         "whatIs": {
           "question": "What is iCreatePDF?",
-          "answer": "iCreatePDF is a free, privacy-focused PDF toolkit that runs entirely in your browser. It offers 80+ professional tools for editing, converting, merging, splitting, and securing PDF files without uploading them to any server."
+          "answer": "iCreatePDF is a free, privacy-focused PDF toolkit that runs entirely in your browser. It offers 132 free tools for editing, converting, merging, splitting, and securing PDF files without uploading them to any server."
         },
         "isFree": {
           "question": "Is iCreatePDF really free?",
@@ -1050,7 +1050,7 @@
       "features": {
         "operations": {
           "question": "What PDF operations can I perform?",
-          "answer": "iCreatePDF offers 67+ tools including: merge, split, compress, convert (to/from images, text, JSON), edit, annotate, sign, add watermarks, encrypt/decrypt, OCR, and many more."
+          "answer": "iCreatePDF offers 132 tools including: merge, split, compress, convert (to/from images, text, JSON), edit, annotate, sign, add watermarks, encrypt/decrypt, OCR, and many more."
         },
         "merge": {
           "question": "Can I merge multiple PDF files?",
@@ -1265,7 +1265,7 @@
       },
       "powerful": {
         "title": "Powerful Tools",
-        "description": "67+ professional PDF tools for all your needs."
+        "description": "132 free PDF tools for all your needs."
       }
     },
     "popularTools": {

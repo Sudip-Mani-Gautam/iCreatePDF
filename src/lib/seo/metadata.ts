@@ -12,6 +12,12 @@ import type { Tool, ToolContent } from '@/types/tool';
 import { getBasePath } from '@/lib/utils/path';
 
 /**
+ * Primary indexable locales included in sitemap and hreflang
+ */
+export const SITEMAP_LOCALES = ['en', 'ne'] as const;
+export type SitemapLocale = (typeof SITEMAP_LOCALES)[number];
+
+/**
  * Base metadata configuration
  */
 export interface BaseMetadataOptions {
@@ -28,6 +34,8 @@ export interface PageMetadataOptions extends BaseMetadataOptions {
   keywords?: string[];
   image?: string;
   noIndex?: boolean;
+  englishOnly?: boolean;
+  canonicalOverride?: string;
 }
 
 /**
@@ -38,29 +46,65 @@ export interface ToolMetadataOptions extends BaseMetadataOptions {
   content: ToolContent;
 }
 
+function normalizePath(path: string = ''): string {
+  const trimmed = path.trim().replace(/\/+$/, '');
+  if (!trimmed || trimmed === '/') {
+    return '';
+  }
+  return trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+}
+
 /**
- * Generate the canonical URL for a page
+ * Generate the root homepage canonical URL (with trailing slash: https://icreatepdf.com/)
+ */
+export function getRootCanonicalUrl(): string {
+  const basePath = getBasePath().replace(/\/$/, '');
+  return `${siteConfig.url}${basePath}/`;
+}
+
+/**
+ * Generate the canonical URL for a localized page (NO trailing slash)
  */
 export function getCanonicalUrl(locale: Locale, path: string = ''): string {
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  const cleanPath = normalizePath(path);
   const basePath = getBasePath().replace(/\/$/, '');
   return `${siteConfig.url}${basePath}/${locale}${cleanPath}`;
 }
 
 /**
- * Generate alternate language URLs for hreflang tags
+ * Generate alternate language URLs for hreflang tags.
+ * Emits reciprocal en + ne links (plus self-reference if on another locale)
+ * and x-default (pointing to / for homepage, /en{path} for subpages).
  */
-export function getAlternateUrls(path: string = ''): Record<string, string> {
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+export function getAlternateUrls(
+  path: string = '',
+  currentLocale?: Locale,
+  options?: { englishOnly?: boolean }
+): Record<string, string> {
+  const cleanPath = normalizePath(path);
   const alternates: Record<string, string> = {};
   const basePath = getBasePath().replace(/\/$/, '');
 
-  for (const locale of locales) {
+  if (options?.englishOnly) {
+    const enUrl = `${siteConfig.url}${basePath}/en${cleanPath}`;
+    alternates['en'] = enUrl;
+    alternates['x-default'] = enUrl;
+    return alternates;
+  }
+
+  for (const locale of SITEMAP_LOCALES) {
     alternates[locale] = `${siteConfig.url}${basePath}/${locale}${cleanPath}`;
   }
 
-  // Add x-default pointing to English
-  alternates['x-default'] = `${siteConfig.url}${basePath}/en${cleanPath}`;
+  if (currentLocale && !(SITEMAP_LOCALES as readonly string[]).includes(currentLocale)) {
+    alternates[currentLocale] = `${siteConfig.url}${basePath}/${currentLocale}${cleanPath}`;
+  }
+
+  // Homepage x-default points to root https://icreatepdf.com/
+  // Subpage x-default points to English https://icreatepdf.com/en{cleanPath}
+  alternates['x-default'] = cleanPath === ''
+    ? `${siteConfig.url}${basePath}/`
+    : `${siteConfig.url}${basePath}/en${cleanPath}`;
 
   return alternates;
 }
@@ -69,19 +113,29 @@ export function getAlternateUrls(path: string = ''): Record<string, string> {
  * Generate base metadata for any page
  */
 export function generateBaseMetadata(options: PageMetadataOptions): Metadata {
-  const { locale, path = '', title, description, keywords = [], image, noIndex = false } = options;
+  const {
+    locale,
+    path = '',
+    title,
+    description,
+    keywords = [],
+    image,
+    noIndex = false,
+    englishOnly = false,
+    canonicalOverride,
+  } = options;
 
   const fullTitle = title.includes(siteConfig.name)
     ? title
     : `${title} | ${siteConfig.name}`;
 
-  const canonicalUrl = getCanonicalUrl(locale, path);
+  const canonicalUrl = canonicalOverride || getCanonicalUrl(locale, path);
   const ogImage = image || siteConfig.ogImage;
   const ogLocale = getOpenGraphLocale(locale);
 
-  // Ensure description is optimal length (150-160 characters)
-  const optimizedDescription = description.length > 160
-    ? description.substring(0, 157) + '...'
+  // Preserve full meta descriptions up to 170 chars
+  const optimizedDescription = description.length > 170
+    ? description.substring(0, 167) + '...'
     : description;
 
   return {
@@ -110,7 +164,7 @@ export function generateBaseMetadata(options: PageMetadataOptions): Metadata {
     },
     alternates: {
       canonical: canonicalUrl,
-      languages: getAlternateUrls(path),
+      languages: getAlternateUrls(path, locale, { englishOnly }),
     },
     verification: {
       google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || undefined,
@@ -164,18 +218,36 @@ export function generateToolMetadata(options: ToolMetadataOptions): Metadata {
   return generateBaseMetadata({
     locale,
     path,
-    title: content.title,
+    title: content.seoTitle || content.title,
     description: content.metaDescription,
     keywords: enhancedKeywords,
   });
 }
 
 /**
- * Generate metadata for the homepage
+ * Generate metadata for the root homepage (https://icreatepdf.com/)
+ */
+export function generateRootHomeMetadata(): Metadata {
+  return generateBaseMetadata({
+    locale: 'en',
+    path: '',
+    canonicalOverride: getRootCanonicalUrl(),
+    title: 'Free Online PDF Tools — Merge, Compress & Convert, No Upload | iCreatePDF',
+    description: '132 free PDF tools that run in your browser — merge, compress, split, convert and edit PDFs with zero uploads, no sign-up and no watermarks.',
+    keywords: ['PDF tools', 'merge PDF', 'split PDF', 'compress PDF', 'convert PDF', 'free PDF tools', 'online PDF editor'],
+  });
+}
+
+/**
+ * Generate metadata for a localized homepage (e.g. /en, /ne)
  */
 export function generateHomeMetadata(locale: Locale, translations?: { title: string; description: string }): Metadata {
-  const defaultTitle = `${siteConfig.name} - Professional PDF Tools`;
-  const defaultDescription = siteConfig.description;
+  const defaultTitle = locale === 'en'
+    ? 'Free Online PDF Tools — Merge, Compress & Convert, No Upload | iCreatePDF'
+    : `${siteConfig.name} - Free Online PDF Tools`;
+  const defaultDescription = locale === 'en'
+    ? '132 free PDF tools that run in your browser — merge, compress, split, convert and edit PDFs with zero uploads, no sign-up and no watermarks.'
+    : siteConfig.description;
 
   return generateBaseMetadata({
     locale,
@@ -190,11 +262,18 @@ export function generateHomeMetadata(locale: Locale, translations?: { title: str
  * Generate metadata for the tools listing page
  */
 export function generateToolsListMetadata(locale: Locale, translations?: { title: string; description: string }): Metadata {
+  const defaultTitle = locale === 'en'
+    ? 'All Free PDF Tools Online — No Upload, No Sign-Up | iCreatePDF'
+    : 'All PDF Tools';
+  const defaultDescription = locale === 'en'
+    ? 'Browse 132 free PDF tools to merge, compress, split, convert, edit and sign PDFs online. 100% private — files are processed in your browser, never uploaded.'
+    : 'Browse 132 free PDF tools. Merge, split, compress, convert, edit, and secure your PDF files directly in your browser.';
+
   return generateBaseMetadata({
     locale,
     path: '/tools',
-    title: translations?.title || 'All PDF Tools',
-    description: translations?.description || 'Browse all 132+ professional PDF tools. Merge, split, compress, convert, edit, and secure your PDF files for free directly in your browser.',
+    title: translations?.title || defaultTitle,
+    description: translations?.description || defaultDescription,
     keywords: ['PDF tools', 'all PDF tools', 'PDF editor', 'PDF converter', 'PDF merger', 'PDF splitter'],
   });
 }

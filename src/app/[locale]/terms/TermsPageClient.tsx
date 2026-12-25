@@ -415,7 +415,7 @@ export default function TermsPageClient({ locale }: TermsPageClientProps) {
               {/* Fees, Billing and Payment */}
               <section id="g-fees" className="scroll-mt-28 space-y-4">
                 <SH icon={<CreditCard className="w-5 h-5"/>} color="bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400" tag="General" title="Fees, Billing and Payment"/>
-                <p className={p}>iCreatePDF is currently <strong>100% free of charge</strong>. There are no subscription fees, processing fees, file size limits, usage caps, or credit systems. All 67+ tools are available to all users at no cost.</p>
+                <p className={p}>iCreatePDF is currently <strong>100% free of charge</strong>. There are no subscription fees, processing fees, file size limits, usage caps, or credit systems. All 132 tools are available to all users at no cost.</p>
                 <div className="p-5 rounded-2xl bg-zinc-950 text-white border border-zinc-800 space-y-3">
                   <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold"><CheckCircle2 className="w-4 h-4"/>Currently Free — Always Transparent</div>
                   <p className="text-xs text-zinc-300 leading-relaxed">If premium or subscription features are introduced in the future, they will be clearly labeled, strictly opt-in, and governed by a separate pricing agreement. Free tools will remain free. We will never retroactively charge for features you currently use at no cost. Any changes to pricing will be communicated with at least 30 days&rsquo; notice via the website and GitHub.</p>
@@ -680,7 +680,7 @@ export default function TermsPageClient({ locale }: TermsPageClientProps) {
               {/* iCreatePDF Online Tools */}
               <section id="s-online" className="scroll-mt-28 space-y-4">
                 <SH icon={<Cpu className="w-5 h-5"/>} color="bg-red-50 dark:bg-red-950/50 text-red-600 dark:text-red-400" tag="Specific Terms" title="iCreatePDF Online Tools"/>
-                <p className={p}>The iCreatePDF Online Tools are a suite of 67+ browser-based PDF utilities accessible at icreatepdf.com. All tools operate entirely client-side with no server-side document processing. Tools include Merge PDF, Split PDF, Compress PDF, PDF to Word, OCR PDF, Sign PDF, Edit PDF, and many more.</p>
+                <p className={p}>The iCreatePDF Online Tools are a suite of 132 browser-based PDF utilities accessible at icreatepdf.com. All tools operate entirely client-side with no server-side document processing. Tools include Merge PDF, Split PDF, Compress PDF, PDF to Word, OCR PDF, Sign PDF, Edit PDF, and many more.</p>
                 <BList items={[
                   'All tools are free to use with no registration, account, or login required.',
                   'Tools process files locally in your browser — no file is uploaded to any server.',
@@ -736,7 +736,7 @@ export default function TermsPageClient({ locale }: TermsPageClientProps) {
                 <SH icon={<GraduationCap className="w-5 h-5"/>} color="bg-violet-50 dark:bg-violet-950/50 text-violet-600 dark:text-violet-400" tag="Specific Terms" title="Free Services"/>
                 <p className={p}>All current iCreatePDF tools and features constitute &ldquo;Free Services.&rdquo; Free Services are provided without charge, without usage limits, and without feature restrictions of any kind. iCreatePDF is especially committed to free access for educational institutions, students, and non-profit organizations.</p>
                 <BList items={[
-                  'All 67+ tools are free with no daily limits, file count limits, or feature restrictions.',
+                  'All 132 tools are free with no daily limits, file count limits, or feature restrictions.',
                   'No registration, email, or credit card is required for any free feature.',
                   'Educational institutions may freely deploy and recommend iCreatePDF.',
                   'Free Services may be supported in the future by non-intrusive, non-personalized advertising — disclosed in advance.',

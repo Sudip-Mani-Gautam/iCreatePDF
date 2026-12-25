@@ -129,14 +129,35 @@ export interface FAQ {
 }
 
 /**
+ * Real-world verified limits for a tool
+ */
+export interface ToolLimits {
+  maxFiles: string;
+  sizeLimit: string;
+  passwordHandling: string;
+  qualityNote: string;
+}
+
+/**
  * Tool content for SEO and documentation
  */
 export interface ToolContent {
+  /** Short plain search name used for cards, breadcrumbs, and H1 */
   title: string;
+  /** Optional full SEO <title> override */
+  seoTitle?: string;
   metaDescription: string;
   keywords: string[];
   description: string;
+  /** Optional custom heading for the How-To section (e.g. "How to Merge PDFs") */
+  howToTitle?: string;
   howToUse: HowToStep[];
+  /** Optional "Why no-upload matters" copy */
+  whyNoUpload?: string;
+  /** Optional verified limits box */
+  limits?: ToolLimits;
+  /** Optional honest caveat/note specific to this tool */
+  honestNote?: string;
   useCases: UseCase[];
   faq: FAQ[];
 }

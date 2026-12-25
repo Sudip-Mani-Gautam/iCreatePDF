@@ -25,6 +25,7 @@ export async function generateMetadata({
     description: 'Explore daily guides, tutorials, and document productivity tips. Learn how to merge, edit, compress, and secure your PDF files for free.',
     keywords: ['PDF blog', 'PDF tutorials', 'merge PDF guide', 'compress PDF tips', 'free PDF tools', 'document productivity'],
     noIndex: !isEnglish,
+    englishOnly: true,
   });
 
   if (!isEnglish) {

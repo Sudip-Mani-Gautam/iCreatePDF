@@ -8,6 +8,25 @@
   NODE_VERSION = "22"
   NPM_VERSION = "10"
 
+# Canonical 301 redirects
+[[redirects]]
+  from = "https://www.icreatepdf.com/*"
+  to = "https://icreatepdf.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home/"
+  to = "/"
+  status = 301
+  force = true
+
 # SPA-style routing
 [[redirects]]
   from = "/*"

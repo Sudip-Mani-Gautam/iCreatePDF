@@ -92,6 +92,25 @@ export const CATEGORY_CARD_THEMES: Record<
   },
 };
 
+// Top 15 popular PDF tools shown in the server-rendered Popular PDF Tools section
+const POPULAR_15_TOOL_SLUGS: string[] = [
+  'merge-pdf',
+  'compress-pdf',
+  'split-pdf',
+  'jpg-to-pdf',
+  'pdf-to-docx',
+  'word-to-pdf',
+  'pdf-to-jpg',
+  'edit-pdf',
+  'sign-pdf',
+  'ocr-pdf',
+  'rotate-pdf',
+  'organize-pdf',
+  'encrypt-pdf',
+  'decrypt-pdf',
+  'heic-to-pdf',
+];
+
 // Core high-demand most popular tools
 const TOP_POPULAR_IDS = new Set([
   'merge-pdf',
@@ -378,7 +397,7 @@ export default function HomePageClient({ locale, localizedToolContent }: HomePag
     <div suppressHydrationWarning className="min-h-screen flex flex-col bg-[hsl(var(--color-background))] text-[hsl(var(--color-foreground))] font-sans antialiased">
       <Header locale={locale} />
 
-      <main className="flex-1 pt-20 sm:pt-24 md:pt-28 pb-16">
+      <main id="main-content" className="flex-1 pt-20 sm:pt-24 md:pt-28 pb-16">
         {/* Hero Section */}
         <section className="relative overflow-hidden pt-1 pb-2 text-center">
           {/* Subtle warm backdrop glow */}
@@ -389,9 +408,9 @@ export default function HomePageClient({ locale, localizedToolContent }: HomePag
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[hsl(var(--color-foreground))] leading-tight mb-2.5">
               {locale === 'en' ? (
                 <>
-                  Every PDF Tool You Need, <br />
+                  Free Online PDF Tools,{' '}
                   <span className="text-red-600 bg-gradient-to-r from-red-600 via-rose-600 to-red-500 bg-clip-text text-transparent">
-                    Run Privately On Your Browser
+                    No Upload Needed
                   </span>
                 </>
               ) : (
@@ -405,9 +424,9 @@ export default function HomePageClient({ locale, localizedToolContent }: HomePag
             </h1>
 
             {/* Subtitle */}
-            <p className="text-base sm:text-lg text-[hsl(var(--color-muted-foreground))] max-w-3xl lg:max-w-4xl mx-auto leading-relaxed mb-4.5 md:whitespace-nowrap">
+            <p className="text-base sm:text-lg text-[hsl(var(--color-muted-foreground))] max-w-3xl lg:max-w-4xl mx-auto leading-relaxed mb-4.5">
               {locale === 'en'
-                ? 'Process your files locally in your browser. Complete speed and peace of mind.'
+                ? `${allTools.length} free PDF tools that run privately in your browser — no upload, no sign-up, and no watermarks.`
                 : (tHome('hero.subtitle') || tHome('features.privacy.description'))}
             </p>
 
@@ -454,9 +473,48 @@ export default function HomePageClient({ locale, localizedToolContent }: HomePag
                 href={`/${locale}/tools`}
                 className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 hover:bg-amber-100 transition-colors border border-amber-200/60 dark:border-amber-800/40"
               >
-                +{allTools.length - 12} {tCommon('buttons.more') || 'More'}
+                {locale === 'ne' ? `सबै ${allTools.length} उपकरणहरू` : `All ${allTools.length} Tools`}
               </Link>
             </div>
+          </div>
+        </section>
+
+        {/* Server-rendered Popular PDF Tools quick-links section (Top 15 tools) */}
+        <section
+          aria-labelledby="popular-pdf-tools-heading"
+          className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 mt-5 mb-6"
+        >
+          <div className="rounded-2xl border border-[hsl(var(--color-border))] bg-[hsl(var(--color-card))] px-4 sm:px-6 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2
+                id="popular-pdf-tools-heading"
+                className="text-sm sm:text-base font-bold text-[hsl(var(--color-foreground))]"
+              >
+                {locale === 'ne' ? 'लोकप्रिय PDF उपकरणहरू' : 'Popular PDF Tools'}
+              </h2>
+              <Link
+                href={`/${locale}/tools`}
+                className="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline"
+              >
+                {locale === 'ne' ? 'सबै उपकरणहरू हेर्नुहोस्' : `Browse all ${allTools.length} PDF tools`}
+              </Link>
+            </div>
+            <ul className="flex flex-wrap gap-2">
+              {POPULAR_15_TOOL_SLUGS.map((slug) => {
+                const localized = localizedToolContent?.[slug];
+                const label = localized?.title || slug.replace(/-/g, ' ');
+                return (
+                  <li key={slug}>
+                    <Link
+                      href={`/${locale}/tools/${slug}`}
+                      className="inline-flex items-center px-3 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium border border-[hsl(var(--color-border))] bg-[hsl(var(--color-background))] text-[hsl(var(--color-foreground))] hover:border-red-500/60 hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
 

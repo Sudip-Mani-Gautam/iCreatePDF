@@ -129,10 +129,8 @@ import { PhotoTilingPrepressTool } from '@/components/tools/photo-tiling-prepres
 import { generateToolMetadata } from '@/lib/seo/metadata';
 import { JsonLd } from '@/components/seo/JsonLd';
 import {
-  generateSoftwareApplicationSchema,
+  generateWebApplicationSchema,
   generateFAQPageSchema,
-  generateHowToSchema,
-  generateWebPageSchema,
   generateBreadcrumbSchema
 } from '@/lib/seo/structured-data';
 import type { Metadata } from 'next';
@@ -216,13 +214,11 @@ export default async function ToolPageRoute({ params }: ToolPageParams) {
     notFound();
   }
 
-  // Generate structured data
-  const toolStructuredData = generateSoftwareApplicationSchema(tool, content, locale);
+  // Generate structured data (WebApplication, FAQPage matching visible FAQ, BreadcrumbList; no AggregateRating)
+  const toolStructuredData = generateWebApplicationSchema(tool, content, locale);
   const faqStructuredData = content.faq && content.faq.length > 0
     ? generateFAQPageSchema(content.faq)
     : null;
-  const howToStructuredData = generateHowToSchema(tool, content, locale);
-  const webPageStructuredData = generateWebPageSchema(tool, content, locale);
   const breadcrumbStructuredData = generateBreadcrumbSchema(
     [
       { name: 'Home', path: '' },
@@ -529,10 +525,8 @@ export default async function ToolPageRoute({ params }: ToolPageParams) {
     <>
       {/* Structured Data */}
       <JsonLd data={toolStructuredData} />
-      <JsonLd data={webPageStructuredData} />
       <JsonLd data={breadcrumbStructuredData} />
       {faqStructuredData && <JsonLd data={faqStructuredData} />}
-      {howToStructuredData && <JsonLd data={howToStructuredData} />}
 
       {/* Tool Page */}
       <ToolPage

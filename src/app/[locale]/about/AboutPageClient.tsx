@@ -58,7 +58,7 @@ export default function AboutPageClient({ locale }: AboutPageClientProps) {
   };
 
   const impactStats = [
-    { value: '67+', label: 'Client-Side Tools', sub: 'Comprehensive PDF manipulation' },
+    { value: String(allTools.length), label: 'Client-Side Tools', sub: 'Comprehensive PDF manipulation' },
     { value: '0 Bytes', label: 'Cloud File Storage', sub: 'Zero server-side retention' },
     { value: '100%', label: 'Offline Capable', sub: 'Runs in airplane mode' },
     { value: 'AGPLv3', label: 'Open Source', sub: 'Fully auditable codebase' },

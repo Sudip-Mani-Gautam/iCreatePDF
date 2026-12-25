@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { useSearchParams } from 'next/navigation';
 import {
   Search,
   X,
@@ -39,7 +38,6 @@ interface ToolsPageClientProps {
 
 export default function ToolsPageClient({ locale, localizedToolContent }: ToolsPageClientProps) {
   const t = useTranslations();
-  const searchParams = useSearchParams();
   const allTools = getAllTools();
   const { favorites, isLoaded: favoritesLoaded, favoritesCount } = useFavorites();
 
@@ -52,22 +50,19 @@ export default function ToolsPageClient({ locale, localizedToolContent }: ToolsP
     'secure-pdf': 'securePdf',
   };
 
-  // Read initial values from URL search params (client-side)
-  const initialCategory = searchParams.get('category') || 'all';
-  const initialQuery = searchParams.get('q') || '';
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('all');
 
-  const [searchQuery, setSearchQuery] = useState(initialQuery);
-  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>(
-    (initialCategory as ToolCategory) || 'all'
-  );
-
-  // Sync state with URL params when they change
+  // Read URL query params client-side without useSearchParams() so static export
+  // pre-renders all tool cards and links in the initial HTML.
   useEffect(() => {
-    const category = searchParams.get('category') || 'all';
-    const query = searchParams.get('q') || '';
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const category = params.get('category') || 'all';
+    const query = params.get('q') || '';
     setSelectedCategory(category as CategoryFilter);
     setSearchQuery(query);
-  }, [searchParams]);
+  }, []);
 
   const [showFilters, setShowFilters] = useState(false);
 
@@ -171,16 +166,23 @@ export default function ToolsPageClient({ locale, localizedToolContent }: ToolsP
             <div className="max-w-3xl mx-auto text-center">
               {/* Title */}
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[hsl(var(--color-foreground))] mb-3.5">
-                Professional{' '}
-                <span className="bg-gradient-to-r from-[hsl(var(--color-primary))] via-rose-500 to-amber-500 bg-clip-text text-transparent">
-                  PDF Tools
-                </span>
+                {locale === 'en' ? (
+                  <>
+                    All{' '}
+                    <span className="bg-gradient-to-r from-[hsl(var(--color-primary))] via-rose-500 to-amber-500 bg-clip-text text-transparent">
+                      PDF Tools
+                    </span>
+                  </>
+                ) : (
+                  t('toolsPage.allTools')
+                )}
               </h1>
 
               {/* Subtitle */}
               <p className="text-sm sm:text-base md:text-lg text-[hsl(var(--color-muted-foreground))] mb-7 max-w-2xl mx-auto leading-relaxed">
-                {allTools.length}+ secure, free tools to edit, convert, compress, sign, and organize
-                documents directly in your browser. Zero server uploads.
+                {locale === 'en'
+                  ? `Browse ${allTools.length} free PDF tools to merge, compress, split, convert, edit, and sign PDFs directly in your browser. Zero server uploads.`
+                  : `${allTools.length} secure, free tools to edit, convert, compress, sign, and organize documents directly in your browser. Zero server uploads.`}
               </p>
 
               {/* Modern Search Bar */}

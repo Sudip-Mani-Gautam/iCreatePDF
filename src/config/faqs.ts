@@ -24,7 +24,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     category: 'general',
     categoryLabel: 'General',
     question: 'What is iCreatePDF and how does it work?',
-    answer: 'iCreatePDF is an open-source, client-side PDF document manipulation suite featuring 67+ tools. Unlike traditional cloud PDF websites that upload your files to remote servers, iCreatePDF executes all document processing entirely within your browser using high-performance WebAssembly (Wasm) and JavaScript engines. Your documents never leave your computer or phone.',
+    answer: 'iCreatePDF is an open-source, client-side PDF document manipulation suite featuring 132 tools. Unlike traditional cloud PDF websites that upload your files to remote servers, iCreatePDF executes all document processing entirely within your browser using high-performance WebAssembly (Wasm) and JavaScript engines. Your documents never leave your computer or phone.',
     keywords: ['what is icreatepdf', 'how it works', 'client side', 'webassembly', 'pdf tools'],
   },
   {

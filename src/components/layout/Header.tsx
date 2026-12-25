@@ -1022,7 +1022,7 @@ export const Header: React.FC<HeaderProps> = ({ locale, showSearch = true }) => 
                 className="p-3 rounded-xl border border-red-500/20 bg-red-50/50 dark:bg-red-950/20 hover:bg-red-100/50 dark:hover:bg-red-950/40 font-semibold text-sm text-red-600 dark:text-red-400 flex items-center justify-between"
               >
                 <span>{t('navigation.tools') || 'All Tools'}</span>
-                <span className="text-[10px] bg-red-600 text-white font-bold px-1.5 py-0.5 rounded-full">132+</span>
+                <span className="text-[10px] bg-red-600 text-white font-bold px-1.5 py-0.5 rounded-full">132</span>
               </Link>
             </div>
 

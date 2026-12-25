@@ -27,9 +27,10 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
 
   // Localized tool titles
   const mergeTitle = getToolContent(locale, 'merge-pdf')?.title || 'Merge PDF';
-  const splitTitle = getToolContent(locale, 'split-pdf')?.title || 'Split PDF';
   const compressTitle = getToolContent(locale, 'compress-pdf')?.title || 'Compress PDF';
-  const editTitle = getToolContent(locale, 'edit-pdf')?.title || 'Edit PDF';
+  const splitTitle = getToolContent(locale, 'split-pdf')?.title || 'Split PDF';
+  const jpgToPdfTitle = getToolContent(locale, 'jpg-to-pdf')?.title || 'JPG to PDF';
+  const pdfToWordTitle = getToolContent(locale, 'pdf-to-docx')?.title || 'PDF to Word';
 
   return (
     <footer
@@ -112,18 +113,28 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/tools/split-pdf`} className="hover:text-white transition-colors py-0.5 block">
-                  {splitTitle}
-                </Link>
-              </li>
-              <li>
                 <Link href={`/${locale}/tools/compress-pdf`} className="hover:text-white transition-colors py-0.5 block">
                   {compressTitle}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/tools/edit-pdf`} className="hover:text-white transition-colors py-0.5 block">
-                  {editTitle}
+                <Link href={`/${locale}/tools/split-pdf`} className="hover:text-white transition-colors py-0.5 block">
+                  {splitTitle}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/tools/jpg-to-pdf`} className="hover:text-white transition-colors py-0.5 block">
+                  {jpgToPdfTitle}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/tools/pdf-to-docx`} className="hover:text-white transition-colors py-0.5 block">
+                  {pdfToWordTitle}
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/tools`} className="hover:text-white transition-colors py-0.5 block font-medium">
+                  {t('navigation.allTools') || 'All Tools'}
                 </Link>
               </li>
               <li>
@@ -132,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ locale }) => {
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/help`} className="hover:text-white transition-colors py-0.5 block font-medium">
+                <Link href={`/${locale}/help`} className="hover:text-white transition-colors py-0.5 block">
                   {t('navigation.faq') || 'Help Center'}
                 </Link>
               </li>

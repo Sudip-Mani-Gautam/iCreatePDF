@@ -14,8 +14,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   ListOrdered,
+  ShieldCheck,
+  Info,
+  AlertCircle,
 } from 'lucide-react';
-import { Tool, ToolContent, HowToStep, UseCase, FAQ, ToolCategory } from '@/types/tool';
+import { Tool, ToolContent, ToolLimits, HowToStep, UseCase, FAQ, ToolCategory } from '@/types/tool';
 import { Card } from '@/components/ui/Card';
 import { getToolById } from '@/config/tools';
 import { Header } from '@/components/layout/Header';
@@ -179,16 +182,22 @@ export function ToolPage({
               {children}
             </section>
 
+            {/* How to Use Section */}
+            <HowToUseSection steps={content.howToUse} customTitle={content.howToTitle} />
+
+            {/* Why No-Upload Matters Section */}
+            <WhyNoUploadSection whyNoUpload={content.whyNoUpload} locale={locale} />
+
+            {/* Honest Limits & Notes Box */}
+            <LimitsSection limits={content.limits} honestNote={content.honestNote} />
+
             {/* Description Section */}
             <DescriptionSection description={content.description} />
-
-            {/* How to Use Section */}
-            <HowToUseSection steps={content.howToUse} />
 
             {/* Use Cases Section */}
             <UseCasesSection useCases={content.useCases} />
 
-            {/* FAQ Section with interactive accordion */}
+            {/* FAQ Section (all answers in initial HTML + interactive accordion) */}
             <FAQSection faq={content.faq} />
 
             {/* Related Tools Section */}
@@ -230,15 +239,7 @@ function ToolHeader({ tool, content, locale }: ToolHeaderProps) {
     <header
       className="text-center max-w-3xl mx-auto py-2"
       data-testid="tool-page-header"
-      itemScope
-      itemType="https://schema.org/SoftwareApplication"
     >
-      <meta itemProp="applicationCategory" content="UtilitiesApplication" />
-      <meta itemProp="operatingSystem" content="Web Browser" />
-      <meta itemProp="offers" itemScope itemType="https://schema.org/Offer" content="" />
-      <meta itemProp="price" content="0" />
-      <meta itemProp="priceCurrency" content="USD" />
-
       {/* Tool Icon */}
       <div className="flex items-center justify-center mb-4">
         <div
@@ -253,7 +254,6 @@ function ToolHeader({ tool, content, locale }: ToolHeaderProps) {
       <h1
         className="text-3xl sm:text-4xl font-extrabold text-[hsl(var(--color-foreground))] tracking-tight mb-2.5"
         data-testid="tool-page-title"
-        itemProp="name"
       >
         {content.title || toolName}
       </h1>
@@ -262,7 +262,6 @@ function ToolHeader({ tool, content, locale }: ToolHeaderProps) {
       <p
         className="text-sm sm:text-base text-[hsl(var(--color-muted-foreground))] leading-relaxed mb-5 max-w-2xl mx-auto"
         data-testid="tool-page-subtitle"
-        itemProp="description"
       >
         {content.metaDescription}
       </p>
@@ -326,9 +325,10 @@ function DescriptionSection({ description }: DescriptionSectionProps) {
  */
 interface HowToUseSectionProps {
   steps: HowToStep[];
+  customTitle?: string;
 }
 
-function HowToUseSection({ steps }: HowToUseSectionProps) {
+function HowToUseSection({ steps, customTitle }: HowToUseSectionProps) {
   const t = useTranslations();
   if (!steps || steps.length === 0) return null;
 
@@ -344,8 +344,6 @@ function HowToUseSection({ steps }: HowToUseSectionProps) {
       className="mt-14 scroll-mt-28"
       data-testid="tool-page-how-to-use"
       aria-labelledby="how-to-use-heading"
-      itemScope
-      itemType="https://schema.org/HowTo"
     >
       <div className="flex items-center gap-3 mb-6 pb-3 border-b border-[hsl(var(--color-border))]">
         <div className="w-9 h-9 rounded-xl bg-[hsl(var(--color-primary)/0.1)] text-[hsl(var(--color-primary))] flex items-center justify-center">
@@ -354,9 +352,8 @@ function HowToUseSection({ steps }: HowToUseSectionProps) {
         <h2
           id="how-to-use-heading"
           className="text-xl sm:text-2xl font-extrabold text-[hsl(var(--color-foreground))] tracking-tight"
-          itemProp="name"
         >
-          {t('tools.howToUse')}
+          {customTitle || t('tools.howToUse')}
         </h2>
       </div>
 
@@ -367,11 +364,7 @@ function HowToUseSection({ steps }: HowToUseSectionProps) {
             className="flex flex-col h-full"
             data-testid={`how-to-step-${step.step}`}
             id={`step-${step.step}`}
-            itemScope
-            itemProp="step"
-            itemType="https://schema.org/HowToStep"
           >
-            <meta itemProp="position" content={String(step.step)} />
             <div className="flex-1 h-full rounded-2xl border border-[hsl(var(--color-border))] bg-[hsl(var(--color-card))] p-5 shadow-sm hover:border-[hsl(var(--color-primary)/0.4)] hover:shadow-md transition-all flex flex-col group">
               <div
                 className="w-8 h-8 rounded-lg bg-[hsl(var(--color-primary)/0.12)] text-[hsl(var(--color-primary))] flex items-center justify-center font-bold text-xs mb-3.5 group-hover:bg-[hsl(var(--color-primary))] group-hover:text-white transition-colors"
@@ -381,13 +374,11 @@ function HowToUseSection({ steps }: HowToUseSectionProps) {
               </div>
               <h3
                 className="text-base font-bold text-[hsl(var(--color-foreground))] mb-1.5 tracking-tight group-hover:text-[hsl(var(--color-primary))] transition-colors"
-                itemProp="name"
               >
                 {step.title}
               </h3>
               <p
                 className="text-xs sm:text-sm text-[hsl(var(--color-muted-foreground))] leading-relaxed flex-1"
-                itemProp="text"
               >
                 {step.description}
               </p>
@@ -395,6 +386,103 @@ function HowToUseSection({ steps }: HowToUseSectionProps) {
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+/**
+ * Why no-upload matters section (server-rendered in initial HTML)
+ */
+function WhyNoUploadSection({ whyNoUpload, locale }: { whyNoUpload?: string; locale: string }) {
+  const defaultBody =
+    'Every PDF operation runs directly inside your browser using local JavaScript and WebAssembly. Your files are never uploaded to a remote server, never stored in the cloud, and never seen by third parties.';
+  const verifyTip =
+    'How to verify: turn off Wi-Fi or enable Airplane Mode after this page finishes loading and run the tool, or open your browser DevTools Network tab to confirm zero file upload requests.';
+
+  return (
+    <section
+      className="mt-12 scroll-mt-28"
+      data-testid="tool-page-no-upload"
+      aria-labelledby="why-no-upload-heading"
+    >
+      <div className="rounded-2xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20 p-6 sm:p-7">
+        <div className="flex items-start gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+            <ShieldCheck className="w-5 h-5" />
+          </div>
+          <div className="space-y-2">
+            <h2
+              id="why-no-upload-heading"
+              className="text-lg sm:text-xl font-extrabold text-[hsl(var(--color-foreground))] tracking-tight"
+            >
+              {locale === 'ne' ? 'अपलोड नगरी ब्राउजरमै किन सुरक्षित छ?' : 'Why no-upload matters'}
+            </h2>
+            <p className="text-xs sm:text-sm text-[hsl(var(--color-foreground))/0.85] leading-relaxed">
+              {whyNoUpload || defaultBody}
+            </p>
+            <p className="text-xs sm:text-sm text-[hsl(var(--color-muted-foreground))] leading-relaxed">
+              {verifyTip}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Verified tool limits and honest notes section
+ */
+function LimitsSection({ limits, honestNote }: { limits?: ToolLimits; honestNote?: string }) {
+  if (!limits && !honestNote) return null;
+
+  return (
+    <section
+      className="mt-10 scroll-mt-28"
+      data-testid="tool-page-limits"
+      aria-labelledby="tool-limits-heading"
+    >
+      <div className="rounded-2xl border border-[hsl(var(--color-border))] bg-[hsl(var(--color-card))] p-6 sm:p-7 shadow-sm space-y-4">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-[hsl(var(--color-primary)/0.1)] text-[hsl(var(--color-primary))] flex items-center justify-center">
+            <Info className="w-4 h-4" />
+          </div>
+          <h2
+            id="tool-limits-heading"
+            className="text-lg sm:text-xl font-extrabold text-[hsl(var(--color-foreground))] tracking-tight"
+          >
+            Limits &amp; What to Expect
+          </h2>
+        </div>
+
+        {limits && (
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div className="rounded-xl bg-[hsl(var(--color-muted)/0.45)] p-3.5 border border-[hsl(var(--color-border)/0.6)]">
+              <dt className="font-bold text-[hsl(var(--color-foreground))] mb-1">Max files per run</dt>
+              <dd className="text-[hsl(var(--color-muted-foreground))] leading-relaxed">{limits.maxFiles}</dd>
+            </div>
+            <div className="rounded-xl bg-[hsl(var(--color-muted)/0.45)] p-3.5 border border-[hsl(var(--color-border)/0.6)]">
+              <dt className="font-bold text-[hsl(var(--color-foreground))] mb-1">File size &amp; memory</dt>
+              <dd className="text-[hsl(var(--color-muted-foreground))] leading-relaxed">{limits.sizeLimit}</dd>
+            </div>
+            <div className="rounded-xl bg-[hsl(var(--color-muted)/0.45)] p-3.5 border border-[hsl(var(--color-border)/0.6)]">
+              <dt className="font-bold text-[hsl(var(--color-foreground))] mb-1">Password-protected PDFs</dt>
+              <dd className="text-[hsl(var(--color-muted-foreground))] leading-relaxed">{limits.passwordHandling}</dd>
+            </div>
+            <div className="rounded-xl bg-[hsl(var(--color-muted)/0.45)] p-3.5 border border-[hsl(var(--color-border)/0.6)]">
+              <dt className="font-bold text-[hsl(var(--color-foreground))] mb-1">Quality &amp; trade-offs</dt>
+              <dd className="text-[hsl(var(--color-muted-foreground))] leading-relaxed">{limits.qualityNote}</dd>
+            </div>
+          </dl>
+        )}
+
+        {honestNote && (
+          <div className="flex items-start gap-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-900/50 p-3.5 text-xs sm:text-sm text-[hsl(var(--color-foreground))]">
+            <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+            <p className="leading-relaxed">{honestNote}</p>
+          </div>
+        )}
+      </div>
     </section>
   );
 }
@@ -489,8 +577,6 @@ function FAQSection({ faq }: FAQSectionProps) {
       className="mt-14 scroll-mt-28"
       data-testid="tool-page-faq"
       aria-labelledby="faq-heading"
-      itemScope
-      itemType="https://schema.org/FAQPage"
     >
       <div className="flex items-center gap-3 mb-6 pb-3 border-b border-[hsl(var(--color-border))]">
         <div className="w-9 h-9 rounded-xl bg-[hsl(var(--color-primary)/0.1)] text-[hsl(var(--color-primary))] flex items-center justify-center">
@@ -516,9 +602,6 @@ function FAQSection({ faq }: FAQSectionProps) {
                   : 'border-[hsl(var(--color-border))] bg-[hsl(var(--color-card))] hover:border-[hsl(var(--color-primary)/0.3)]'
               }`}
               data-testid={`faq-item-${index}`}
-              itemScope
-              itemProp="mainEntity"
-              itemType="https://schema.org/Question"
             >
               <button
                 type="button"
@@ -526,7 +609,7 @@ function FAQSection({ faq }: FAQSectionProps) {
                 className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-[hsl(var(--color-foreground))] hover:text-[hsl(var(--color-primary))] transition-colors cursor-pointer"
                 aria-expanded={isOpen}
               >
-                <span className="font-bold tracking-tight" itemProp="name">
+                <span className="font-bold tracking-tight">
                   {item.question}
                 </span>
                 <div
@@ -540,16 +623,14 @@ function FAQSection({ faq }: FAQSectionProps) {
                 </div>
               </button>
 
-              {isOpen && (
-                <div
-                  className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[hsl(var(--color-muted-foreground))] leading-relaxed border-t border-[hsl(var(--color-border)/0.6)]"
-                  itemScope
-                  itemProp="acceptedAnswer"
-                  itemType="https://schema.org/Answer"
-                >
-                  <p itemProp="text">{item.answer}</p>
-                </div>
-              )}
+              {/* Always rendered in DOM so initial SSR HTML matches FAQPage JSON-LD */}
+              <div
+                className={`px-5 pb-5 pt-1 text-xs sm:text-sm text-[hsl(var(--color-muted-foreground))] leading-relaxed border-t border-[hsl(var(--color-border)/0.6)] ${
+                  isOpen ? 'block' : 'hidden'
+                }`}
+              >
+                <p>{item.answer}</p>
+              </div>
             </div>
           );
         })}

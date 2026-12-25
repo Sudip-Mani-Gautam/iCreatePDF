@@ -314,7 +314,7 @@ export default function BlogPageClient({ locale }: BlogPageClientProps) {
               href={`/${locale}/tools`}
               className="px-6 py-3 rounded-xl bg-[hsl(var(--color-primary))] text-white font-semibold text-sm hover:opacity-90 transition-all shadow-md flex-shrink-0"
             >
-              Explore All 67+ Tools
+              Explore All 132 Tools
             </Link>
           </div>
         </section>

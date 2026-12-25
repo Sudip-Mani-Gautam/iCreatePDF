@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-iCreatePDF is an open-source, client-side web application providing 132+ professional document and PDF processing tools. Unlike traditional online PDF services (such as Smallpdf, iLovePDF, Adobe Acrobat Online) which upload user files to remote cloud servers to process them, iCreatePDF processes 100% of files locally on the user's computer inside their web browser.
+iCreatePDF is an open-source, client-side web application providing 132 professional document and PDF processing tools. Unlike traditional online PDF services (such as Smallpdf, iLovePDF, Adobe Acrobat Online) which upload user files to remote cloud servers to process them, iCreatePDF processes 100% of files locally on the user's computer inside their web browser.
 
 ### Key Technological Pillars:
 - **WebAssembly (WASM)**: Heavy-duty engines (LibreOffice WASM, MuPDF, PDF-Lib, Tesseract OCR) compiled into WebAssembly binary modules running in browser memory.

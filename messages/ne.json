@@ -1,4 +1,4 @@
-﻿{
+{
   "metadata": {
     "home": {
       "title": "iCreatePDF - व्यावसायिक PDF उपकरणहरू",
@@ -1025,7 +1025,7 @@
       "general": {
         "whatIs": {
           "question": "What is iCreatePDF?",
-          "answer": "iCreatePDF is a free, privacy-focused PDF toolkit that runs entirely in your browser. It offers 80+ professional tools for editing, converting, merging, splitting, and securing PDF files without uploading them to any server."
+          "answer": "iCreatePDF is a free, privacy-focused PDF toolkit that runs entirely in your browser. It offers 132 free tools for editing, converting, merging, splitting, and securing PDF files without uploading them to any server."
         },
         "isFree": {
           "question": "Is iCreatePDF really free?",
@@ -1053,7 +1053,7 @@
       "features": {
         "operations": {
           "question": "What PDF operations can I perform?",
-          "answer": "iCreatePDF offers 67+ tools including: merge, split, compress, convert (to/from images, text, JSON), edit, annotate, sign, add watermarks, encrypt/decrypt, OCR, and many more."
+          "answer": "iCreatePDF offers 132 tools including: merge, split, compress, convert (to/from images, text, JSON), edit, annotate, sign, add watermarks, encrypt/decrypt, OCR, and many more."
         },
         "merge": {
           "question": "Can I merge multiple PDF files?",

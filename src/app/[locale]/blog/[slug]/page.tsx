@@ -37,7 +37,6 @@ export async function generateMetadata({
   }
 
   const isEnglish = locale === 'en';
-  const url = `${siteConfig.url}/${locale}/blog/${post.slug}`;
   const canonicalUrl = `${siteConfig.url}/en/blog/${post.slug}`;
 
   return {
@@ -51,7 +50,7 @@ export async function generateMetadata({
     openGraph: {
       type: 'article',
       locale: locale === 'en' ? 'en_US' : locale,
-      url,
+      url: canonicalUrl,
       title: post.title,
       description: post.description,
       siteName: siteConfig.name,
@@ -70,6 +69,10 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        en: canonicalUrl,
+        'x-default': canonicalUrl,
+      },
     },
   };
 }

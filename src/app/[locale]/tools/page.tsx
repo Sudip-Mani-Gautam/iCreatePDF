@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { locales, type Locale } from '@/lib/i18n/config';
 import { generateToolsListMetadata } from '@/lib/seo';
@@ -16,6 +15,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const validLocale = locales.includes(locale as Locale) ? (locale as Locale) : 'en';
+  if (validLocale === 'en') {
+    return generateToolsListMetadata('en');
+  }
   const t = await getTranslations({ locale: validLocale, namespace: 'metadata' });
 
   return generateToolsListMetadata(validLocale, {
@@ -26,16 +28,6 @@ export async function generateMetadata({
 
 interface ToolsPageProps {
   params: Promise<{ locale: string }>;
-}
-
-function ToolsPageFallback() {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="animate-pulse text-[hsl(var(--color-muted-foreground))]">
-        Loading...
-      </div>
-    </div>
-  );
 }
 
 export default async function ToolsPage({ params }: ToolsPageProps) {
@@ -59,11 +51,9 @@ export default async function ToolsPage({ params }: ToolsPageProps) {
     return acc;
   }, {} as Record<string, { title: string; description: string }>);
 
-  // Note: searchParams are handled client-side in ToolsPageClient
-  // because static export doesn't support server-side searchParams
+  // Render ToolsPageClient directly (no Suspense/useSearchParams bailout)
+  // so every tool link is server-rendered in the initial static HTML.
   return (
-    <Suspense fallback={<ToolsPageFallback />}>
-      <ToolsPageClient locale={locale as Locale} localizedToolContent={localizedToolContent} />
-    </Suspense>
+    <ToolsPageClient locale={locale as Locale} localizedToolContent={localizedToolContent} />
   );
 }

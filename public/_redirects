@@ -1,0 +1,5 @@
+# Canonical 301 redirects (Cloudflare Pages / Netlify)
+https://www.icreatepdf.com/* https://icreatepdf.com/:splat 301!
+http://www.icreatepdf.com/* https://icreatepdf.com/:splat 301!
+/home / 301!
+/home/ / 301!

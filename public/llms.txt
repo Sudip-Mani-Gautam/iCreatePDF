@@ -2,11 +2,11 @@
 
 > Free, 100% private, client-side PDF suite and visual automation studio. All document processing runs locally in browser WebAssembly memory without uploading files to any server.
 
-iCreatePDF (https://icreatepdf.com) provides 132+ professional web tools to manipulate, convert, optimize, redact, sign, and automate PDF documents with zero cloud uploads, zero account requirements, and complete privacy.
+iCreatePDF (https://icreatepdf.com) provides 132 professional web tools to manipulate, convert, optimize, redact, sign, and automate PDF documents with zero cloud uploads, zero account requirements, and complete privacy.
 
 ## Core Capabilities
 - [Visual Workflow Automation](https://icreatepdf.com/en/workflow): Node-based drag-and-drop studio to chain multiple PDF tools (e.g., input -> watermark -> compress -> AES-256 encrypt -> export) in an automated local pipeline.
-- [All PDF Tools Directory](https://icreatepdf.com/en/tools): Complete master directory of 132+ client-side PDF tools.
+- [All PDF Tools Directory](https://icreatepdf.com/en/tools): Complete master directory of 132 client-side PDF tools.
 - [Merge PDF](https://icreatepdf.com/en/tools/merge-pdf): Combine multiple PDF documents in custom sequence locally without size limits.
 - [Compress PDF](https://icreatepdf.com/en/tools/compress-pdf): Reduce PDF file size up to 80% while retaining vector crispness and text layers.
 - [Split PDF](https://icreatepdf.com/en/tools/split-pdf): Extract custom page ranges or split documents into separate single-page files.

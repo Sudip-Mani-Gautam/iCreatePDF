@@ -3,7 +3,7 @@
  */
 export const siteConfig = {
   name: 'iCreatePDF',
-  description: 'Professional PDF Tools - Free, Private & Browser-Based. Merge, split, compress, convert, and edit PDF files online without uploading to servers.',
+  description: '132 free PDF tools that run in your browser — merge, compress, split, convert and edit PDFs with zero uploads, no sign-up and no watermarks.',
   url: 'https://icreatepdf.com',
   email: 'sudipmanigautam3@gmail.com',
   ogImage: '/images/og-image.png',

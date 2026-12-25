@@ -10,6 +10,28 @@ import type { Tool, ToolContent, FAQ, HowToStep } from '@/types/tool';
 import type { Locale } from '@/lib/i18n/config';
 
 /**
+ * WebApplication schema for tool pages
+ * @see https://schema.org/WebApplication
+ */
+export interface WebApplicationSchema {
+  '@context': 'https://schema.org';
+  '@type': 'WebApplication';
+  name: string;
+  description: string;
+  url: string;
+  applicationCategory: string;
+  operatingSystem: string;
+  browserRequirements: string;
+  offers: {
+    '@type': 'Offer';
+    price: string;
+    priceCurrency: string;
+  };
+  featureList?: string[];
+  keywords?: string;
+}
+
+/**
  * SoftwareApplication schema for tool pages
  * @see https://schema.org/SoftwareApplication
  */
@@ -25,11 +47,6 @@ export interface SoftwareApplicationSchema {
     '@type': 'Offer';
     price: string;
     priceCurrency: string;
-  };
-  aggregateRating?: {
-    '@type': 'AggregateRating';
-    ratingValue: string;
-    ratingCount: string;
   };
   featureList?: string[];
   screenshot?: string;
@@ -149,6 +166,38 @@ export interface BreadcrumbListSchema {
     name: string;
     item: string;
   }>;
+}
+
+/**
+ * Generate WebApplication schema for a tool page (no AggregateRating, price 0)
+ */
+export function generateWebApplicationSchema(
+  tool: Tool,
+  content: ToolContent,
+  locale: Locale
+): WebApplicationSchema {
+  const schema: WebApplicationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: content.title,
+    description: content.metaDescription,
+    url: `${siteConfig.url}/${locale}/tools/${tool.slug}`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Windows, macOS, Linux, iOS, Android, Chrome OS',
+    browserRequirements: 'Requires a modern web browser with JavaScript and WebAssembly enabled',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    keywords: content.keywords ? content.keywords.join(', ') : undefined,
+  };
+
+  if (tool.features && tool.features.length > 0) {
+    schema.featureList = tool.features;
+  }
+
+  return schema;
 }
 
 /**
@@ -290,18 +339,20 @@ export function generateFAQPageSchema(faqs: FAQ[]): FAQPageSchema {
 /**
  * Generate WebSite schema for the main site
  */
-export function generateWebSiteSchema(locale: Locale): WebSiteSchema {
+export function generateWebSiteSchema(locale?: Locale): WebSiteSchema {
+  const baseUrl = locale ? `${siteConfig.url}/${locale}` : `${siteConfig.url}/`;
+  const searchLocale = locale || 'en';
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: siteConfig.name,
-    url: `${siteConfig.url}/${locale}`,
+    url: baseUrl,
     description: siteConfig.description,
     potentialAction: {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${siteConfig.url}/${locale}/tools?q={search_term_string}`,
+        urlTemplate: `${siteConfig.url}/${searchLocale}/tools?q={search_term_string}`,
       },
       'query-input': 'required name=search_term_string',
     },

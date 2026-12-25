@@ -1,10 +1,11 @@
 /**
  * English tool content for SEO
- * Contains detailed descriptions, how-to steps, use cases, and FAQs for all 67 tools
+ * Contains detailed descriptions, how-to steps, use cases, and FAQs for all 132 tools
  * Requirements: 4.2-4.5 - Tool page content (description, how-to, use cases, FAQ)
  */
 
 import { ToolContent } from '@/types/tool';
+import { toolContentEnTop15 } from './en-top15';
 
 /**
  * English tool content map
@@ -13,7 +14,7 @@ import { ToolContent } from '@/types/tool';
 export const toolContentEn: Record<string, ToolContent> = {
   // ==================== POPULAR TOOLS ====================
   'pdf-multi-tool': {
-    title: 'Client-Side PDF Multi-Tool Workbench',
+    title: 'PDF Multi-Tool',
     metaDescription: 'All-in-one browser-based PDF workbench. Merge, split, rotate, delete, and reorder PDF pages locally using client-side WebAssembly without cloud uploads.',
     keywords: ['pdf multi tool', 'client side pdf editor', 'offline pdf workbench', 'browser pdf manipulation', 'private pdf tool'],
     description: `
@@ -1622,7 +1623,7 @@ export const toolContentEn: Record<string, ToolContent> = {
   },
 
   'extract-images': {
-    title: 'Extract Images from PDF',
+    title: 'Extract Images',
     metaDescription: 'Extract all embedded images from PDF files. Download individually or as a ZIP archive. Filter small images automatically.',
     keywords: ['extract pdf images', 'pdf image extraction', 'get images from pdf', 'download pdf images', 'pdf to images'],
     description: `
@@ -2465,7 +2466,7 @@ export const toolContentEn: Record<string, ToolContent> = {
   },
 
   'pdf-booklet': {
-    title: 'PDF Booklet Creator',
+    title: 'PDF Booklet',
     metaDescription: 'Create booklet layouts from PDF for printing. Arrange pages for saddle-stitch binding with multiple grid options.',
     keywords: ['pdf booklet', 'booklet creator', 'print booklet', 'saddle stitch', 'imposition'],
     description: `
@@ -2652,7 +2653,7 @@ export const toolContentEn: Record<string, ToolContent> = {
   },
 
   'extract-tables': {
-    title: 'Extract Tables from PDF',
+    title: 'Extract Tables',
     metaDescription: 'Detect and extract tables from PDF documents. Export to JSON, Markdown, or CSV formats.',
     keywords: ['extract tables', 'pdf table extraction', 'pdf to csv', 'pdf to excel', 'table detection'],
     description: `
@@ -2678,7 +2679,7 @@ export const toolContentEn: Record<string, ToolContent> = {
   },
 
   'ocg-manager': {
-    title: 'PDF Layer Manager (OCG)',
+    title: 'Manage PDF Layers',
     metaDescription: 'Manage PDF layers (Optional Content Groups). View, toggle, add, delete, and rename layers in your PDF documents.',
     keywords: ['pdf layers', 'ocg manager', 'optional content groups', 'pdf layer visibility', 'manage pdf layers'],
     description: `
@@ -2732,7 +2733,7 @@ export const toolContentEn: Record<string, ToolContent> = {
   },
 
   'digital-sign-pdf': {
-    title: 'Digital Signature',
+    title: 'Digital Sign PDF',
     metaDescription: 'Add X.509 digital signatures to PDF documents. Sign PDFs with PFX, P12, or PEM certificates for legal validity.',
     keywords: ['digital signature pdf', 'x509 certificate', 'pfx sign pdf', 'p12 sign pdf', 'pem sign pdf', 'legally sign pdf'],
     description: `
@@ -2785,7 +2786,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     ],
   },
   'ai-pdf-reflower': {
-    title: 'AI PDF Layout Reflower',
+    title: 'Reflow PDF Layout',
     metaDescription: 'Re-typeset PDF documents into responsive mobile-friendly layouts. Support Markdown and EPUB export for enhanced small-screen reading.',
     keywords: ['pdf reflow', 'responsive pdf', 'pdf to markdown', 'epub export', 'mobile pdf reader'],
     description: `
@@ -2835,7 +2836,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     ],
   },
   'vector-extractor': {
-    title: 'PDF Vector Extractor',
+    title: 'Extract Vectors from PDF',
     metaDescription: 'Convert PDF into high-fidelity SVG, allowing you to select, recolor, and export vector charts, logos, and graphics.',
     keywords: ['extract vectors from pdf', 'pdf to svg', 'pdf vector charts', 'extract logo', 'vector drawings'],
     description: `
@@ -2860,7 +2861,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     ],
   },
   'deep-sanitize': {
-    title: 'Deep Metadata Sanitizer',
+    title: 'Deep Sanitize PDF',
     metaDescription: 'Thoroughly wipe author metadata, modification logs, hidden layers, and orphan objects from PDFs for maximum privacy.',
     keywords: ['pdf sanitization', 'clear metadata', 'anonymize pdf', 'strip hidden watermark', 'secure pdf'],
     description: `
@@ -2885,7 +2886,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     ],
   },
   'booklet-folding-simulator': {
-    title: '3D Booklet & Folding Simulator',
+    title: 'Booklet Folding Preview',
     metaDescription: 'Impose multi-page PDFs into foldable print sheets, featuring 3D physical folding animations and saddle-stitch previews.',
     keywords: ['3D imposition', 'folding simulator', 'saddle stitch', 'book layout', 'print proofing'],
     description: `
@@ -2961,7 +2962,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     ],
   },
   'eink-optimizer': {
-    title: 'e-Ink Reader Optimizer',
+    title: 'Prepare PDF for E-Readers',
     metaDescription: 'Optimize PDFs for e-Ink screens via background clearing, Otsu binarization, and morphological text dilation.',
     keywords: ['eink optimizer', 'binarization', 'text bolding', 'eye-friendly reading', 'otsu threshold'],
     description: `
@@ -2986,7 +2987,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     ],
   },
   'cert-cryptor': {
-    title: 'Certificate Encrypt & Sign',
+    title: 'Certificate Sign PDF',
     metaDescription: 'Secure PDFs using asymmetric public-key certificate encryption, paired with a 3D gold wax-seal imprint and PKCS#7 signature.',
     keywords: ['certificate encryption', 'wax seal signature', 'digital signature', 'asymmetric crypt', 'PKCS7 signature'],
     description: `
@@ -3012,7 +3013,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     ],
   },
   'passport-id-composer': {
-    title: 'Double-Sided ID Composer',
+    title: 'Double-Sided ID Card PDF',
     metaDescription: 'Instantly compose both front and back sides of ID cards or passports onto a single A4 page with optional anti-counterfeit watermarks.',
     keywords: ['ID card composer', 'passport imposition', 'A4 double-sided copy', 'identity card printing', 'anti-counterfeit watermark'],
     description: `
@@ -3412,7 +3413,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     ],
   },
   'pdf-lossless-slicer': {
-    title: 'Lossless Drawing Slicing',
+    title: 'Slice Large PDF Drawings',
     metaDescription: 'Extract a partial region of large PDF CAD drawings, maps, or charts at a low-level, keeping vector resolution intact while dropping file size.',
     keywords: ['pdf vector crop', 'lossless pdf slice', 'cad drawing crop', 'cropbox matrix edit', 'extract map region'],
     description: `
@@ -3462,7 +3463,7 @@ export const toolContentEn: Record<string, ToolContent> = {
     ],
   },
   'photo-tiling-prepress': {
-    title: 'ID Photo DIY Print Tiler',
+    title: 'ID Photo Print Sheet',
     metaDescription: 'Crop and tile passport/ID photos onto standard 5" or 6" photo papers, and stamp precise prepress physical crop marks for easy cutting.',
     keywords: ['id photo tiling', 'print passport photo', 'tile photo standard paper', 'id photo layout prepress', 'stamp crop marks'],
     description: `
@@ -3486,6 +3487,7 @@ export const toolContentEn: Record<string, ToolContent> = {
       { question: 'Does the template include border bleeds?', answer: 'Yes. The prepress layouts reserve a standard 4mm print-safe margin on the paper borders, preventing physical printer rollers from cropping the photos.' },
     ],
   },
+  ...toolContentEnTop15,
 };
 
 

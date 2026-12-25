@@ -1,6 +1,6 @@
 /**
  * Tools configuration file
- * Contains all 132+ PDF tools with their properties, categories, and related tools
+ * Contains all 132 PDF tools with their properties, categories, and related tools
  * Configured for iCreatePDF
  */
 
@@ -31,7 +31,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 10,
     features: ['merge', 'split', 'organize', 'delete', 'rotate', 'add-blank', 'extract', 'duplicate'],
-    relatedTools: ['merge-pdf', 'split-pdf', 'organize-pdf'],
+    relatedTools: ['merge-pdf', 'split-pdf', 'organize-pdf', 'rotate-pdf'],
   },
   {
     id: 'merge-pdf',
@@ -43,7 +43,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 100,
     features: ['combine-multiple', 'preserve-bookmarks', 'reorder'],
-    relatedTools: ['split-pdf', 'organize-pdf', 'alternate-merge'],
+    relatedTools: ['split-pdf', 'organize-pdf', 'compress-pdf', 'rotate-pdf'],
   },
   {
     id: 'split-pdf',
@@ -55,7 +55,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['page-range', 'multiple-outputs', 'extract-pages'],
-    relatedTools: ['merge-pdf', 'extract-pages', 'delete-pages'],
+    relatedTools: ['merge-pdf', 'extract-pages', 'delete-pages', 'organize-pdf'],
   },
 
   {
@@ -68,7 +68,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 10,
     features: ['reduce-size', 'optimize-images', 'remove-metadata'],
-    relatedTools: ['linearize-pdf', 'repair-pdf', 'sanitize-pdf'],
+    relatedTools: ['merge-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'split-pdf'],
   },
   {
     id: 'edit-pdf',
@@ -80,7 +80,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['edit-existing-text', 'annotate', 'highlight', 'redact', 'comment', 'shapes', 'images', 'search'],
-    relatedTools: ['sign-pdf', 'add-watermark', 'form-filler'],
+    relatedTools: ['sign-pdf', 'add-watermark', 'form-filler', 'redact-pdf'],
   },
   {
     id: 'jpg-to-pdf',
@@ -92,7 +92,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 100,
     features: ['multiple-images', 'page-order', 'page-size'],
-    relatedTools: ['png-to-pdf', 'image-to-pdf', 'pdf-to-jpg'],
+    relatedTools: ['png-to-pdf', 'heic-to-pdf', 'image-to-pdf', 'compress-pdf'],
   },
   {
     id: 'sign-pdf',
@@ -104,7 +104,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['draw-signature', 'type-signature', 'upload-signature', 'multiple-signatures'],
-    relatedTools: ['edit-pdf', 'form-filler', 'add-stamps'],
+    relatedTools: ['edit-pdf', 'encrypt-pdf', 'form-filler', 'add-watermark'],
   },
   {
     id: 'crop-pdf',
@@ -116,7 +116,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['trim-margins', 'custom-crop', 'all-pages'],
-    relatedTools: ['edit-pdf', 'fix-page-size', 'page-dimensions'],
+    relatedTools: ['edit-pdf', 'fix-page-size', 'page-dimensions', 'sign-pdf'],
   },
   {
     id: 'extract-pages',
@@ -128,7 +128,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['select-pages', 'multiple-outputs', 'page-range'],
-    relatedTools: ['split-pdf', 'delete-pages', 'organize-pdf'],
+    relatedTools: ['split-pdf', 'delete-pages', 'organize-pdf', 'merge-pdf'],
   },
   {
     id: 'organize-pdf',
@@ -140,7 +140,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['reorder-pages', 'duplicate-pages', 'delete-pages', 'drag-drop'],
-    relatedTools: ['merge-pdf', 'extract-pages', 'delete-pages'],
+    relatedTools: ['merge-pdf', 'split-pdf', 'delete-pages', 'rotate-pdf'],
   },
   {
     id: 'delete-pages',
@@ -152,7 +152,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['select-pages', 'preview', 'batch-delete'],
-    relatedTools: ['extract-pages', 'organize-pdf', 'split-pdf'],
+    relatedTools: ['extract-pages', 'organize-pdf', 'split-pdf', 'merge-pdf'],
   },
 
   // ==================== EDIT & ANNOTATE ====================
@@ -166,7 +166,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['add-bookmarks', 'edit-bookmarks', 'import-bookmarks', 'delete-bookmarks', 'extract-bookmarks'],
-    relatedTools: ['table-of-contents', 'edit-pdf', 'edit-metadata'],
+    relatedTools: ['table-of-contents', 'edit-pdf', 'edit-metadata', 'sign-pdf'],
   },
   {
     id: 'table-of-contents',
@@ -178,7 +178,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['generate-toc', 'from-bookmarks', 'custom-style'],
-    relatedTools: ['bookmark', 'page-numbers', 'header-footer'],
+    relatedTools: ['bookmark', 'page-numbers', 'header-footer', 'edit-pdf'],
   },
   {
     id: 'page-numbers',
@@ -190,7 +190,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['custom-position', 'custom-format', 'start-number', 'skip-pages'],
-    relatedTools: ['header-footer', 'add-watermark', 'table-of-contents'],
+    relatedTools: ['header-footer', 'add-watermark', 'table-of-contents', 'edit-pdf'],
   },
 
   {
@@ -203,7 +203,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['text-watermark', 'image-watermark', 'position', 'opacity', 'rotation'],
-    relatedTools: ['header-footer', 'page-numbers', 'add-stamps'],
+    relatedTools: ['header-footer', 'page-numbers', 'add-stamps', 'edit-pdf'],
   },
   {
     id: 'header-footer',
@@ -215,7 +215,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['custom-text', 'page-numbers', 'date', 'position'],
-    relatedTools: ['page-numbers', 'add-watermark', 'table-of-contents'],
+    relatedTools: ['page-numbers', 'add-watermark', 'table-of-contents', 'edit-pdf'],
   },
   {
     id: 'invert-colors',
@@ -227,7 +227,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['dark-mode', 'invert-all', 'preserve-images'],
-    relatedTools: ['background-color', 'text-color', 'pdf-to-greyscale'],
+    relatedTools: ['background-color', 'text-color', 'pdf-to-greyscale', 'edit-pdf'],
   },
   {
     id: 'background-color',
@@ -239,7 +239,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['custom-color', 'all-pages', 'selected-pages'],
-    relatedTools: ['invert-colors', 'text-color', 'add-watermark'],
+    relatedTools: ['invert-colors', 'text-color', 'add-watermark', 'edit-pdf'],
   },
   {
     id: 'text-color',
@@ -251,7 +251,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['change-text-color', 'all-text', 'selected-text'],
-    relatedTools: ['background-color', 'invert-colors', 'edit-pdf'],
+    relatedTools: ['background-color', 'invert-colors', 'edit-pdf', 'sign-pdf'],
   },
   {
     id: 'add-stamps',
@@ -263,7 +263,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['image-stamps', 'preset-stamps', 'custom-position'],
-    relatedTools: ['sign-pdf', 'add-watermark', 'edit-pdf'],
+    relatedTools: ['sign-pdf', 'add-watermark', 'edit-pdf', 'form-filler'],
   },
   {
     id: 'remove-annotations',
@@ -275,7 +275,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['remove-comments', 'remove-highlights', 'remove-links', 'selective-removal'],
-    relatedTools: ['edit-pdf', 'flatten-pdf', 'sanitize-pdf'],
+    relatedTools: ['edit-pdf', 'flatten-pdf', 'sanitize-pdf', 'sign-pdf'],
   },
   {
     id: 'form-filler',
@@ -287,7 +287,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['fill-forms', 'xfa-support', 'save-data', 'flatten-after'],
-    relatedTools: ['form-creator', 'sign-pdf', 'edit-pdf'],
+    relatedTools: ['form-creator', 'sign-pdf', 'edit-pdf', 'add-watermark'],
   },
   {
     id: 'form-creator',
@@ -299,7 +299,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['text-fields', 'checkboxes', 'dropdowns', 'drag-drop'],
-    relatedTools: ['form-filler', 'edit-pdf', 'sign-pdf'],
+    relatedTools: ['form-filler', 'edit-pdf', 'sign-pdf', 'add-watermark'],
   },
   {
     id: 'remove-blank-pages',
@@ -311,7 +311,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['auto-detect', 'threshold-setting', 'preview'],
-    relatedTools: ['delete-pages', 'organize-pdf', 'compress-pdf'],
+    relatedTools: ['delete-pages', 'organize-pdf', 'compress-pdf', 'edit-pdf'],
   },
 
   // ==================== CONVERT TO PDF ====================
@@ -325,7 +325,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 100,
     features: ['multiple-formats', 'page-order', 'page-size', 'orientation'],
-    relatedTools: ['jpg-to-pdf', 'png-to-pdf', 'pdf-to-jpg'],
+    relatedTools: ['jpg-to-pdf', 'png-to-pdf', 'pdf-to-jpg', 'word-to-pdf'],
   },
   {
     id: 'png-to-pdf',
@@ -337,7 +337,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 100,
     features: ['multiple-images', 'transparency', 'page-size'],
-    relatedTools: ['jpg-to-pdf', 'image-to-pdf', 'pdf-to-png'],
+    relatedTools: ['jpg-to-pdf', 'image-to-pdf', 'pdf-to-png', 'word-to-pdf'],
   },
 
   {
@@ -350,7 +350,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 100,
     features: ['multiple-images', 'page-size', 'quality'],
-    relatedTools: ['jpg-to-pdf', 'png-to-pdf', 'pdf-to-webp'],
+    relatedTools: ['jpg-to-pdf', 'png-to-pdf', 'pdf-to-webp', 'word-to-pdf'],
   },
   {
     id: 'svg-to-pdf',
@@ -362,7 +362,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 100,
     features: ['vector-quality', 'multiple-files', 'page-size'],
-    relatedTools: ['image-to-pdf', 'png-to-pdf', 'jpg-to-pdf'],
+    relatedTools: ['image-to-pdf', 'png-to-pdf', 'jpg-to-pdf', 'word-to-pdf'],
   },
   {
     id: 'bmp-to-pdf',
@@ -374,7 +374,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 100,
     features: ['multiple-images', 'page-size', 'compression'],
-    relatedTools: ['jpg-to-pdf', 'png-to-pdf', 'pdf-to-bmp'],
+    relatedTools: ['jpg-to-pdf', 'png-to-pdf', 'pdf-to-bmp', 'word-to-pdf'],
   },
   {
     id: 'heic-to-pdf',
@@ -386,7 +386,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 100,
     features: ['iphone-photos', 'multiple-images', 'page-size'],
-    relatedTools: ['jpg-to-pdf', 'image-to-pdf', 'png-to-pdf'],
+    relatedTools: ['jpg-to-pdf', 'image-to-pdf', 'png-to-pdf', 'compress-pdf'],
   },
   {
     id: 'tiff-to-pdf',
@@ -398,7 +398,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 100,
     features: ['multi-page-tiff', 'high-quality', 'page-size'],
-    relatedTools: ['image-to-pdf', 'pdf-to-tiff', 'jpg-to-pdf'],
+    relatedTools: ['image-to-pdf', 'pdf-to-tiff', 'jpg-to-pdf', 'word-to-pdf'],
   },
   {
     id: 'txt-to-pdf',
@@ -410,7 +410,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['font-selection', 'page-size', 'margins'],
-    relatedTools: ['json-to-pdf', 'image-to-pdf', 'merge-pdf'],
+    relatedTools: ['json-to-pdf', 'image-to-pdf', 'merge-pdf', 'jpg-to-pdf'],
   },
   {
     id: 'json-to-pdf',
@@ -422,7 +422,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['formatted-output', 'syntax-highlighting', 'page-size'],
-    relatedTools: ['pdf-to-json', 'txt-to-pdf', 'merge-pdf'],
+    relatedTools: ['pdf-to-json', 'txt-to-pdf', 'merge-pdf', 'jpg-to-pdf'],
   },
   {
     id: 'psd-to-pdf',
@@ -434,7 +434,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 100,
     features: ['multiple-files', 'psd-layers', 'page-size'],
-    relatedTools: ['image-to-pdf', 'jpg-to-pdf', 'png-to-pdf'],
+    relatedTools: ['image-to-pdf', 'jpg-to-pdf', 'png-to-pdf', 'word-to-pdf'],
   },
   {
     id: 'word-to-pdf',
@@ -446,7 +446,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['preserve-layout', 'preserve-formatting', 'extract-text'],
-    relatedTools: ['pdf-to-docx', 'txt-to-pdf', 'excel-to-pdf'],
+    relatedTools: ['pdf-to-docx', 'excel-to-pdf', 'pptx-to-pdf', 'merge-pdf'],
   },
   {
     id: 'excel-to-pdf',
@@ -458,7 +458,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['preserve-tables', 'multiple-sheets', 'page-layout'],
-    relatedTools: ['pdf-to-excel', 'word-to-pdf', 'pptx-to-pdf'],
+    relatedTools: ['pdf-to-excel', 'word-to-pdf', 'pptx-to-pdf', 'jpg-to-pdf'],
   },
   {
     id: 'pptx-to-pdf',
@@ -470,7 +470,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['preserve-slides', 'preserve-layout', 'high-quality'],
-    relatedTools: ['pdf-to-pptx', 'word-to-pdf', 'excel-to-pdf'],
+    relatedTools: ['pdf-to-pptx', 'word-to-pdf', 'excel-to-pdf', 'jpg-to-pdf'],
   },
   {
     id: 'xps-to-pdf',
@@ -482,7 +482,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['preserve-layout', 'high-fidelity', 'vector-graphics'],
-    relatedTools: ['word-to-pdf', 'image-to-pdf', 'merge-pdf'],
+    relatedTools: ['word-to-pdf', 'image-to-pdf', 'merge-pdf', 'jpg-to-pdf'],
   },
   {
     id: 'rtf-to-pdf',
@@ -494,7 +494,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['preserve-formatting', 'extract-text', 'page-size'],
-    relatedTools: ['word-to-pdf', 'txt-to-pdf', 'merge-pdf'],
+    relatedTools: ['word-to-pdf', 'txt-to-pdf', 'merge-pdf', 'jpg-to-pdf'],
   },
   {
     id: 'epub-to-pdf',
@@ -506,7 +506,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['preserve-formatting', 'preserve-images', 'chapter-structure'],
-    relatedTools: ['word-to-pdf', 'txt-to-pdf', 'markdown-to-pdf'],
+    relatedTools: ['word-to-pdf', 'txt-to-pdf', 'markdown-to-pdf', 'jpg-to-pdf'],
   },
   {
     id: 'mobi-to-pdf',
@@ -518,7 +518,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['preserve-formatting', 'preserve-images', 'chapter-structure'],
-    relatedTools: ['epub-to-pdf', 'fb2-to-pdf', 'txt-to-pdf'],
+    relatedTools: ['epub-to-pdf', 'fb2-to-pdf', 'txt-to-pdf', 'jpg-to-pdf'],
   },
   {
     id: 'djvu-to-pdf',
@@ -530,7 +530,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['preserve-formatting', 'dpi-setting', 'quality-setting'],
-    relatedTools: ['image-to-pdf', 'epub-to-pdf', 'ocr-pdf'],
+    relatedTools: ['image-to-pdf', 'epub-to-pdf', 'ocr-pdf', 'jpg-to-pdf'],
   },
   {
     id: 'fb2-to-pdf',
@@ -542,7 +542,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 20,
     features: ['preserve-formatting', 'preserve-images', 'chapter-structure', 'multiple-files'],
-    relatedTools: ['epub-to-pdf', 'mobi-to-pdf', 'txt-to-pdf'],
+    relatedTools: ['epub-to-pdf', 'mobi-to-pdf', 'txt-to-pdf', 'jpg-to-pdf'],
   },
 
   // ==================== CONVERT FROM PDF ====================
@@ -557,7 +557,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['all-pages', 'selected-pages', 'quality-setting', 'dpi-setting'],
-    relatedTools: ['pdf-to-png', 'jpg-to-pdf', 'pdf-to-webp'],
+    relatedTools: ['pdf-to-png', 'jpg-to-pdf', 'extract-images', 'compress-pdf'],
   },
   {
     id: 'pdf-to-png',
@@ -569,7 +569,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['all-pages', 'selected-pages', 'transparency', 'dpi-setting'],
-    relatedTools: ['pdf-to-jpg', 'png-to-pdf', 'pdf-to-webp'],
+    relatedTools: ['pdf-to-jpg', 'png-to-pdf', 'pdf-to-webp', 'pdf-to-docx'],
   },
   {
     id: 'pdf-to-webp',
@@ -581,7 +581,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['all-pages', 'selected-pages', 'quality-setting', 'compression'],
-    relatedTools: ['pdf-to-jpg', 'pdf-to-png', 'webp-to-pdf'],
+    relatedTools: ['pdf-to-jpg', 'pdf-to-png', 'webp-to-pdf', 'pdf-to-docx'],
   },
   {
     id: 'pdf-to-bmp',
@@ -593,7 +593,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['all-pages', 'selected-pages', 'dpi-setting'],
-    relatedTools: ['pdf-to-jpg', 'pdf-to-png', 'bmp-to-pdf'],
+    relatedTools: ['pdf-to-jpg', 'pdf-to-png', 'bmp-to-pdf', 'pdf-to-docx'],
   },
   {
     id: 'pdf-to-tiff',
@@ -605,7 +605,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['all-pages', 'multi-page-tiff', 'dpi-setting', 'compression'],
-    relatedTools: ['pdf-to-jpg', 'tiff-to-pdf', 'pdf-to-png'],
+    relatedTools: ['pdf-to-jpg', 'tiff-to-pdf', 'pdf-to-png', 'pdf-to-docx'],
   },
   {
     id: 'pdf-to-cbz',
@@ -617,7 +617,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['comic-metadata', 'grayscale', 'quality-setting'],
-    relatedTools: ['pdf-to-jpg', 'pdf-to-png', 'pdf-to-webp'],
+    relatedTools: ['pdf-to-jpg', 'pdf-to-png', 'pdf-to-webp', 'pdf-to-docx'],
   },
   {
     id: 'pdf-to-svg',
@@ -629,7 +629,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['vector-output', 'scalable-quality', 'page-preview', 'individual-export'],
-    relatedTools: ['pdf-to-png', 'svg-to-pdf', 'pdf-to-jpg'],
+    relatedTools: ['pdf-to-png', 'svg-to-pdf', 'pdf-to-jpg', 'pdf-to-docx'],
   },
   {
     id: 'pdf-to-greyscale',
@@ -641,7 +641,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['convert-colors', 'preserve-text', 'all-pages'],
-    relatedTools: ['invert-colors', 'compress-pdf', 'background-color'],
+    relatedTools: ['invert-colors', 'compress-pdf', 'background-color', 'pdf-to-docx'],
   },
   {
     id: 'pdf-to-json',
@@ -653,7 +653,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['extract-text', 'extract-metadata', 'structured-output'],
-    relatedTools: ['json-to-pdf', 'view-metadata', 'ocr-pdf'],
+    relatedTools: ['json-to-pdf', 'view-metadata', 'ocr-pdf', 'pdf-to-docx'],
   },
   {
     id: 'pdf-to-docx',
@@ -665,7 +665,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['preserve-layout', 'editable-word', 'extract-images'],
-    relatedTools: ['pdf-to-json', 'ocr-pdf', 'edit-pdf'],
+    relatedTools: ['word-to-pdf', 'pdf-to-excel', 'ocr-pdf', 'edit-pdf'],
   },
   {
     id: 'pdf-to-pptx',
@@ -677,7 +677,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['preserve-layout', 'editable-slides', 'high-quality-images'],
-    relatedTools: ['pdf-to-docx', 'pdf-to-excel', 'pdf-to-jpg'],
+    relatedTools: ['pdf-to-docx', 'pdf-to-excel', 'pdf-to-jpg', 'pdf-to-png'],
   },
   {
     id: 'pdf-to-excel',
@@ -689,7 +689,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['extract-tables', 'multiple-sheets', 'preserve-data'],
-    relatedTools: ['pdf-to-json', 'pdf-to-docx', 'ocr-pdf'],
+    relatedTools: ['pdf-to-json', 'pdf-to-docx', 'ocr-pdf', 'pdf-to-jpg'],
   },
   {
     id: 'pdf-to-markdown',
@@ -701,7 +701,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['extract-text', 'preserve-headings', 'detect-lists', 'page-range'],
-    relatedTools: ['pdf-to-json', 'pdf-to-docx', 'ocr-pdf'],
+    relatedTools: ['pdf-to-json', 'pdf-to-docx', 'ocr-pdf', 'pdf-to-jpg'],
   },
 
 
@@ -716,7 +716,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['text-recognition', 'searchable-pdf', 'multiple-languages'],
-    relatedTools: ['edit-pdf', 'pdf-to-json', 'compress-pdf'],
+    relatedTools: ['pdf-to-docx', 'edit-pdf', 'compress-pdf', 'deskew-pdf'],
   },
   {
     id: 'alternate-merge',
@@ -728,7 +728,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 10,
     features: ['alternate-pages', 'preserve-bookmarks', 'custom-order'],
-    relatedTools: ['merge-pdf', 'organize-pdf', 'split-pdf'],
+    relatedTools: ['merge-pdf', 'organize-pdf', 'split-pdf', 'rotate-pdf'],
   },
   {
     id: 'add-attachments',
@@ -740,7 +740,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['embed-files', 'multiple-attachments', 'any-format'],
-    relatedTools: ['extract-attachments', 'edit-attachments', 'edit-metadata'],
+    relatedTools: ['extract-attachments', 'edit-attachments', 'edit-metadata', 'merge-pdf'],
   },
   {
     id: 'extract-attachments',
@@ -752,7 +752,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['extract-all', 'zip-output', 'batch-extract'],
-    relatedTools: ['add-attachments', 'edit-attachments', 'pdf-to-zip'],
+    relatedTools: ['add-attachments', 'edit-attachments', 'pdf-to-zip', 'merge-pdf'],
   },
   {
     id: 'extract-images',
@@ -764,7 +764,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 20,
     features: ['extract-all-images', 'filter-small', 'download-zip', 'batch-extract'],
-    relatedTools: ['pdf-to-jpg', 'pdf-to-png', 'extract-attachments'],
+    relatedTools: ['pdf-to-jpg', 'pdf-to-png', 'extract-attachments', 'pdf-to-docx'],
   },
   {
     id: 'edit-attachments',
@@ -776,7 +776,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['view-attachments', 'remove-attachments', 'rename-attachments'],
-    relatedTools: ['add-attachments', 'extract-attachments', 'edit-metadata'],
+    relatedTools: ['add-attachments', 'extract-attachments', 'edit-metadata', 'merge-pdf'],
   },
   {
     id: 'divide-pages',
@@ -788,7 +788,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['horizontal-split', 'vertical-split', 'custom-divisions'],
-    relatedTools: ['split-pdf', 'n-up-pdf', 'posterize-pdf'],
+    relatedTools: ['split-pdf', 'n-up-pdf', 'posterize-pdf', 'merge-pdf'],
   },
   {
     id: 'add-blank-page',
@@ -800,7 +800,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['insert-position', 'page-size', 'multiple-pages'],
-    relatedTools: ['organize-pdf', 'delete-pages', 'merge-pdf'],
+    relatedTools: ['organize-pdf', 'delete-pages', 'merge-pdf', 'split-pdf'],
   },
   {
     id: 'reverse-pages',
@@ -812,7 +812,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['reverse-order', 'batch-process'],
-    relatedTools: ['organize-pdf', 'rotate-pdf', 'split-pdf'],
+    relatedTools: ['organize-pdf', 'rotate-pdf', 'split-pdf', 'merge-pdf'],
   },
   {
     id: 'rotate-custom',
@@ -824,7 +824,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['custom-angle', 'selected-pages', 'preview'],
-    relatedTools: ['rotate-pdf', 'organize-pdf', 'fix-page-size'],
+    relatedTools: ['rotate-pdf', 'organize-pdf', 'fix-page-size', 'merge-pdf'],
   },
   {
     id: 'rotate-pdf',
@@ -836,7 +836,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['90-degree', '180-degree', '270-degree', 'selected-pages'],
-    relatedTools: ['organize-pdf', 'crop-pdf', 'fix-page-size'],
+    relatedTools: ['organize-pdf', 'split-pdf', 'merge-pdf', 'crop-pdf'],
   },
   {
     id: 'overlay-pdf',
@@ -848,7 +848,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 2,
     features: ['overlay-underlay', 'loop-pages', 'page-range'],
-    relatedTools: ['merge-pdf', 'add-watermark', 'add-page-labels'],
+    relatedTools: ['merge-pdf', 'add-watermark', 'add-page-labels', 'split-pdf'],
   },
   {
     id: 'add-page-labels',
@@ -860,7 +860,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['roman-numerals', 'prefixes', 'disjoint-ranges'],
-    relatedTools: ['page-numbers', 'organize-pdf', 'merge-pdf'],
+    relatedTools: ['page-numbers', 'organize-pdf', 'merge-pdf', 'split-pdf'],
   },
   {
     id: 'timestamp-pdf',
@@ -872,7 +872,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['rfc3161', 'tsa-servers', 'audit-trail'],
-    relatedTools: ['sign-pdf', 'encrypt-pdf', 'sanitize-pdf'],
+    relatedTools: ['sign-pdf', 'encrypt-pdf', 'sanitize-pdf', 'decrypt-pdf'],
   },
   {
     id: 'n-up-pdf',
@@ -896,7 +896,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 100,
     features: ['combine-multiple-files', 'grid-layout', 'custom-spacing'],
-    relatedTools: ['n-up-pdf', 'merge-pdf', 'combine-single-page'],
+    relatedTools: ['n-up-pdf', 'merge-pdf', 'combine-single-page', 'split-pdf'],
   },
   {
     id: 'combine-single-page',
@@ -908,7 +908,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['continuous-scroll', 'stitch-pages', 'custom-spacing'],
-    relatedTools: ['n-up-pdf', 'merge-pdf', 'posterize-pdf'],
+    relatedTools: ['n-up-pdf', 'merge-pdf', 'posterize-pdf', 'split-pdf'],
   },
   {
     id: 'view-metadata',
@@ -920,7 +920,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['view-properties', 'view-author', 'view-dates', 'view-keywords'],
-    relatedTools: ['edit-metadata', 'remove-metadata', 'pdf-to-json'],
+    relatedTools: ['edit-metadata', 'remove-metadata', 'pdf-to-json', 'merge-pdf'],
   },
   {
     id: 'edit-metadata',
@@ -932,7 +932,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['edit-title', 'edit-author', 'edit-subject', 'edit-keywords'],
-    relatedTools: ['view-metadata', 'remove-metadata', 'bookmark'],
+    relatedTools: ['view-metadata', 'remove-metadata', 'bookmark', 'merge-pdf'],
   },
   {
     id: 'pdf-to-zip',
@@ -944,7 +944,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 100,
     features: ['package-pdfs', 'compression', 'batch-process'],
-    relatedTools: ['merge-pdf', 'extract-attachments', 'split-pdf'],
+    relatedTools: ['merge-pdf', 'extract-attachments', 'split-pdf', 'organize-pdf'],
   },
   {
     id: 'compare-pdfs',
@@ -956,7 +956,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 2,
     features: ['side-by-side', 'highlight-differences', 'overlay-mode'],
-    relatedTools: ['merge-pdf', 'view-metadata', 'edit-pdf'],
+    relatedTools: ['merge-pdf', 'view-metadata', 'edit-pdf', 'split-pdf'],
   },
   {
     id: 'posterize-pdf',
@@ -968,7 +968,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['split-large-page', 'custom-grid', 'overlap-setting'],
-    relatedTools: ['n-up-pdf', 'divide-pages', 'fix-page-size'],
+    relatedTools: ['n-up-pdf', 'divide-pages', 'fix-page-size', 'merge-pdf'],
   },
 
 
@@ -983,7 +983,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['standardize-size', 'custom-size', 'preserve-content'],
-    relatedTools: ['page-dimensions', 'crop-pdf', 'rotate-pdf'],
+    relatedTools: ['page-dimensions', 'crop-pdf', 'rotate-pdf', 'compress-pdf'],
   },
   {
     id: 'linearize-pdf',
@@ -995,7 +995,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 10,
     features: ['fast-web-view', 'optimize-streaming', 'batch-process'],
-    relatedTools: ['compress-pdf', 'repair-pdf', 'sanitize-pdf'],
+    relatedTools: ['compress-pdf', 'repair-pdf', 'sanitize-pdf', 'ocr-pdf'],
   },
   {
     id: 'page-dimensions',
@@ -1007,7 +1007,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['analyze-size', 'orientation', 'units-conversion'],
-    relatedTools: ['fix-page-size', 'crop-pdf', 'view-metadata'],
+    relatedTools: ['fix-page-size', 'crop-pdf', 'view-metadata', 'compress-pdf'],
   },
   {
     id: 'remove-restrictions',
@@ -1019,7 +1019,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['remove-password', 'remove-security', 'unlock-pdf'],
-    relatedTools: ['decrypt-pdf', 'change-permissions', 'repair-pdf'],
+    relatedTools: ['decrypt-pdf', 'change-permissions', 'repair-pdf', 'compress-pdf'],
   },
   {
     id: 'repair-pdf',
@@ -1031,7 +1031,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 10,
     features: ['fix-corruption', 'recover-data', 'rebuild-structure'],
-    relatedTools: ['compress-pdf', 'linearize-pdf', 'sanitize-pdf'],
+    relatedTools: ['compress-pdf', 'linearize-pdf', 'sanitize-pdf', 'ocr-pdf'],
   },
 
   // ==================== SECURE PDF ====================
@@ -1045,7 +1045,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['password-protection', 'aes-encryption', 'permissions'],
-    relatedTools: ['decrypt-pdf', 'change-permissions', 'sanitize-pdf'],
+    relatedTools: ['decrypt-pdf', 'sign-pdf', 'redact-pdf', 'remove-metadata'],
   },
   {
     id: 'sanitize-pdf',
@@ -1057,7 +1057,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['remove-metadata', 'remove-annotations', 'remove-scripts', 'remove-attachments'],
-    relatedTools: ['remove-metadata', 'flatten-pdf', 'find-and-redact'],
+    relatedTools: ['remove-metadata', 'flatten-pdf', 'find-and-redact', 'encrypt-pdf'],
   },
   {
     id: 'find-and-redact',
@@ -1093,7 +1093,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['remove-password', 'unlock-pdf', 'preserve-content'],
-    relatedTools: ['encrypt-pdf', 'remove-restrictions', 'change-permissions'],
+    relatedTools: ['encrypt-pdf', 'merge-pdf', 'edit-pdf', 'remove-restrictions'],
   },
   {
     id: 'flatten-pdf',
@@ -1105,7 +1105,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['flatten-forms', 'flatten-annotations', 'non-editable'],
-    relatedTools: ['sanitize-pdf', 'remove-annotations', 'form-filler'],
+    relatedTools: ['sanitize-pdf', 'remove-annotations', 'form-filler', 'encrypt-pdf'],
   },
   {
     id: 'remove-metadata',
@@ -1117,7 +1117,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['strip-metadata', 'remove-author', 'remove-dates', 'privacy'],
-    relatedTools: ['sanitize-pdf', 'edit-metadata', 'view-metadata'],
+    relatedTools: ['sanitize-pdf', 'edit-metadata', 'view-metadata', 'encrypt-pdf'],
   },
   {
     id: 'change-permissions',
@@ -1129,7 +1129,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['print-permission', 'copy-permission', 'edit-permission', 'annotation-permission'],
-    relatedTools: ['encrypt-pdf', 'decrypt-pdf', 'remove-restrictions'],
+    relatedTools: ['encrypt-pdf', 'decrypt-pdf', 'remove-restrictions', 'redact-pdf'],
   },
   {
     id: 'digital-sign-pdf',
@@ -1141,7 +1141,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['x509-certificate', 'pfx-p12-pem', 'visible-signature', 'signature-reason', 'timestamp'],
-    relatedTools: ['validate-signature', 'encrypt-pdf', 'sign-pdf'],
+    relatedTools: ['validate-signature', 'encrypt-pdf', 'sign-pdf', 'decrypt-pdf'],
   },
   {
     id: 'validate-signature',
@@ -1153,7 +1153,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['verify-signatures', 'certificate-info', 'integrity-check', 'batch-validation'],
-    relatedTools: ['digital-sign-pdf', 'view-metadata', 'decrypt-pdf'],
+    relatedTools: ['digital-sign-pdf', 'view-metadata', 'decrypt-pdf', 'encrypt-pdf'],
   },
 
   // ==================== NEW TOOLS ====================
@@ -1167,7 +1167,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 10,
     features: ['auto-straighten', 'scanned-documents', 'angle-detection', 'batch-processing'],
-    relatedTools: ['compress-pdf', 'ocr-pdf', 'repair-pdf'],
+    relatedTools: ['compress-pdf', 'ocr-pdf', 'repair-pdf', 'linearize-pdf'],
   },
   {
     id: 'pdf-booklet',
@@ -1179,7 +1179,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['booklet-layout', 'saddle-stitch', 'grid-modes', 'paper-sizes', 'preview'],
-    relatedTools: ['n-up-pdf', 'posterize-pdf', 'rasterize-pdf'],
+    relatedTools: ['n-up-pdf', 'posterize-pdf', 'rasterize-pdf', 'merge-pdf'],
   },
   {
     id: 'rasterize-pdf',
@@ -1191,7 +1191,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['dpi-control', 'png-jpeg-webp-pdf', 'page-range', 'batch-export'],
-    relatedTools: ['pdf-to-jpg', 'pdf-to-png', 'extract-images'],
+    relatedTools: ['pdf-to-jpg', 'pdf-to-png', 'extract-images', 'pdf-to-docx'],
   },
   {
     id: 'markdown-to-pdf',
@@ -1203,7 +1203,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['commonmark', 'gfm', 'code-highlighting', 'themes', 'tables'],
-    relatedTools: ['txt-to-pdf', 'epub-to-pdf', 'word-to-pdf'],
+    relatedTools: ['txt-to-pdf', 'epub-to-pdf', 'word-to-pdf', 'jpg-to-pdf'],
   },
   {
     id: 'email-to-pdf',
@@ -1215,7 +1215,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['inline-images', 'attachments', 'cc-bcc', 'date-formatting'],
-    relatedTools: ['markdown-to-pdf', 'word-to-pdf', 'add-attachments'],
+    relatedTools: ['markdown-to-pdf', 'word-to-pdf', 'add-attachments', 'jpg-to-pdf'],
   },
   {
     id: 'cbz-to-pdf',
@@ -1227,7 +1227,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 10,
     features: ['comic-archive', 'image-extraction', 'page-order', 'page-sizes'],
-    relatedTools: ['jpg-to-pdf', 'image-to-pdf', 'epub-to-pdf'],
+    relatedTools: ['jpg-to-pdf', 'image-to-pdf', 'epub-to-pdf', 'word-to-pdf'],
   },
   {
     id: 'pdf-to-pdfa',
@@ -1239,7 +1239,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 10,
     features: ['pdfa-1b', 'pdfa-2b', 'pdfa-3b', 'long-term-archival', 'font-embedding'],
-    relatedTools: ['compress-pdf', 'linearize-pdf', 'repair-pdf'],
+    relatedTools: ['compress-pdf', 'linearize-pdf', 'repair-pdf', 'ocr-pdf'],
   },
   {
     id: 'font-to-outline',
@@ -1251,7 +1251,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 10,
     features: ['convert-fonts', 'vector-paths', 'compatibility', 'preserve-appearance'],
-    relatedTools: ['compress-pdf', 'flatten-pdf', 'pdf-to-pdfa'],
+    relatedTools: ['compress-pdf', 'flatten-pdf', 'pdf-to-pdfa', 'repair-pdf'],
   },
   {
     id: 'extract-tables',
@@ -1263,7 +1263,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['json-export', 'markdown-export', 'csv-export', 'table-detection'],
-    relatedTools: ['pdf-to-excel', 'pdf-to-json', 'ocr-pdf'],
+    relatedTools: ['pdf-to-excel', 'pdf-to-json', 'ocr-pdf', 'pdf-to-docx'],
   },
   {
     id: 'ocg-manager',
@@ -1275,7 +1275,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['view-layers', 'toggle-layers', 'add-layers', 'delete-layers', 'rename-layers'],
-    relatedTools: ['flatten-pdf', 'compress-pdf'],
+    relatedTools: ['flatten-pdf', 'compress-pdf', 'repair-pdf', 'ocr-pdf'],
   },
   {
     id: 'pdf-reader',
@@ -1287,7 +1287,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['page-navigation', 'zoom', 'rotate', 'fullscreen', 'print', 'download'],
-    relatedTools: ['sign-pdf', 'edit-pdf'],
+    relatedTools: ['sign-pdf', 'edit-pdf', 'add-watermark', 'form-filler'],
   },
   {
     id: 'ai-pdf-reflower',
@@ -1299,7 +1299,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['layout-recognition', 'mobile-responsive', 'mathjax-support', 'markdown-export', 'epub-export'],
-    relatedTools: ['pdf-to-markdown', 'pdf-to-json', 'ocr-pdf'],
+    relatedTools: ['pdf-to-markdown', 'pdf-to-json', 'ocr-pdf', 'pdf-to-docx'],
   },
   {
     id: 'citation-linker',
@@ -1311,7 +1311,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['citation-detection', 'doi-linking', 'internal-goto', 'interactive-map'],
-    relatedTools: ['edit-pdf', 'bookmark', 'table-of-contents'],
+    relatedTools: ['edit-pdf', 'bookmark', 'table-of-contents', 'sign-pdf'],
   },
   {
     id: 'vector-extractor',
@@ -1323,7 +1323,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['svg-extraction', 'explode-3d-highlight', 'color-recolor', 'svg-code-copy'],
-    relatedTools: ['extract-images', 'pdf-to-svg', 'pdf-to-png'],
+    relatedTools: ['extract-images', 'pdf-to-svg', 'pdf-to-png', 'pdf-to-docx'],
   },
   {
     id: 'deep-sanitize',
@@ -1335,7 +1335,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['metadata-erasure', 'incremental-wipe', 'ocg-watermark-strip', 'private-anonymize'],
-    relatedTools: ['compress-pdf', 'remove-metadata', 'sanitize-pdf'],
+    relatedTools: ['compress-pdf', 'remove-metadata', 'sanitize-pdf', 'repair-pdf'],
   },
   {
     id: 'booklet-folding-simulator',
@@ -1347,7 +1347,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['booklet-imposition', '3d-folding-simulation', 'saddle-stitch', 'print-sheet-combine'],
-    relatedTools: ['pdf-booklet', 'n-up-pdf', 'grid-combine'],
+    relatedTools: ['pdf-booklet', 'n-up-pdf', 'grid-combine', 'merge-pdf'],
   },
   {
     id: 'pdf-to-slide',
@@ -1359,7 +1359,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['slide-outline-extract', 'vector-chart-split', 'pptx-compile', 'card-transition-ui'],
-    relatedTools: ['pdf-to-pptx', 'pdf-to-markdown', 'pdf-to-json'],
+    relatedTools: ['pdf-to-pptx', 'pdf-to-markdown', 'pdf-to-json', 'pdf-to-docx'],
   },
   {
     id: 'form-logic-designer',
@@ -1371,7 +1371,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['acrojs-injection', 'logic-flow-canvas', 'conditional-form-link', 'interactive-pdf-rules'],
-    relatedTools: ['form-creator', 'form-filler', 'edit-pdf'],
+    relatedTools: ['form-creator', 'form-filler', 'edit-pdf', 'sign-pdf'],
   },
   {
     id: 'eink-optimizer',
@@ -1383,7 +1383,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['dilation-bolding', 'binarization-otsu', 'contrast-contrast', 'eink-optimal'],
-    relatedTools: ['compress-pdf', 'pdf-to-greyscale', 'rasterize-pdf'],
+    relatedTools: ['compress-pdf', 'pdf-to-greyscale', 'rasterize-pdf', 'repair-pdf'],
   },
   {
     id: 'cert-cryptor',
@@ -1395,7 +1395,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['pki-cert-encryption', 'pkcs7-signature', 'wax-seal-imprint', 'double-key-security'],
-    relatedTools: ['encrypt-pdf', 'sign-pdf', 'timestamp-pdf'],
+    relatedTools: ['encrypt-pdf', 'sign-pdf', 'timestamp-pdf', 'decrypt-pdf'],
   },
   {
     id: 'passport-id-composer',
@@ -1407,7 +1407,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 2,
     features: ['id-card-cropping', 'perspective-deskew', 'print-layout-composition', 'anti-counterfeit-watermark'],
-    relatedTools: ['merge-pdf', 'organize-pdf', 'pdf-to-jpg'],
+    relatedTools: ['merge-pdf', 'organize-pdf', 'pdf-to-jpg', 'split-pdf'],
   },
   {
     id: 'annotation-exporter',
@@ -1419,7 +1419,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['annotation-deserialization', 'highlight-extraction', 'comment-outlines', 'markdown-export'],
-    relatedTools: ['pdf-to-markdown', 'pdf-reader', 'bookmark'],
+    relatedTools: ['pdf-to-markdown', 'pdf-reader', 'bookmark', 'pdf-to-docx'],
   },
   {
     id: 'batch-watermark-remover',
@@ -1431,7 +1431,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['content-stream-purge', 'element-recognition', 'batch-removal', 'layout-preservation'],
-    relatedTools: ['add-watermark', 'compress-pdf', 'repair-pdf'],
+    relatedTools: ['add-watermark', 'compress-pdf', 'repair-pdf', 'ocr-pdf'],
   },
   {
     id: 'smart-data-redactor',
@@ -1443,7 +1443,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['nlp-regex-recognition', 'binary-stream-erase', 'black-redact-mask', 'privacy-sanitization'],
-    relatedTools: ['encrypt-pdf', 'sanitize-pdf', 'cert-cryptor'],
+    relatedTools: ['encrypt-pdf', 'sanitize-pdf', 'cert-cryptor', 'decrypt-pdf'],
   },
   {
     id: 'bookmarks-auto-generator',
@@ -1455,7 +1455,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['typography-analysis', 'regex-toc-matching', 'outline-binary-injection', 'tree-node-visualizer'],
-    relatedTools: ['bookmark', 'table-of-contents', 'interactive-toc-generator'],
+    relatedTools: ['bookmark', 'table-of-contents', 'interactive-toc-generator', 'edit-pdf'],
   },
   {
     id: 'batch-barcode-injector',
@@ -1467,7 +1467,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['barcode-rendering', 'coordinate-precision-positioning', 'batch-watermarking', 'guideline-snapping'],
-    relatedTools: ['add-watermark', 'form-filler', 'add-stamps'],
+    relatedTools: ['add-watermark', 'form-filler', 'add-stamps', 'edit-pdf'],
   },
   {
     id: 'signature-ink-optimizer',
@@ -1479,7 +1479,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['alpha-channel-separation', 'contrast-contrast', 'chroma-ink-enhancement', 'transparent-blend'],
-    relatedTools: ['sign-pdf', 'image-to-pdf', 'edit-pdf'],
+    relatedTools: ['sign-pdf', 'image-to-pdf', 'edit-pdf', 'add-watermark'],
   },
   {
     id: 'dead-link-debugger',
@@ -1491,7 +1491,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['link-annot-extraction', 'async-ping-probing', 'redirect-replacement', 'network-graph-visualizer'],
-    relatedTools: ['repair-pdf', 'table-of-contents', 'edit-metadata'],
+    relatedTools: ['repair-pdf', 'table-of-contents', 'edit-metadata', 'compress-pdf'],
   },
   {
     id: 'interactive-toc-generator',
@@ -1503,7 +1503,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['interactive-toc-origami', 'bidirectional-goto-anchoring', 'aesthetic-typography', 'bookmark-sync'],
-    relatedTools: ['table-of-contents', 'bookmarks-auto-generator', 'page-numbers'],
+    relatedTools: ['table-of-contents', 'bookmarks-auto-generator', 'page-numbers', 'edit-pdf'],
   },
   {
     id: 'global-invoice-parser',
@@ -1515,7 +1515,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['table-ocr-layout', 'translation-re-layout', 'currency-api-converter', 'json-invoice-export'],
-    relatedTools: ['extract-tables', 'pdf-to-markdown', 'ai-pdf-reflower'],
+    relatedTools: ['extract-tables', 'pdf-to-markdown', 'ai-pdf-reflower', 'pdf-to-docx'],
   },
   {
     id: 'pdf-deskew-aligner',
@@ -1527,7 +1527,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['deskew-hough', 'pixel-level-rotation', 'edge-autocrop', 'visual-gyroscope-align'],
-    relatedTools: ['repair-pdf', 'crop-pdf', 'flatten-pdf'],
+    relatedTools: ['repair-pdf', 'crop-pdf', 'flatten-pdf', 'compress-pdf'],
   },
   {
     id: 'pdf-two-column-reflower',
@@ -1539,7 +1539,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['two-column-split', 'flowable-reconstruct', 'image-layout-align', 'epub-reflow-viewport'],
-    relatedTools: ['ai-pdf-reflower', 'pdf-to-slide', 'interactive-toc-generator'],
+    relatedTools: ['ai-pdf-reflower', 'pdf-to-slide', 'interactive-toc-generator', 'edit-pdf'],
   },
   {
     id: 'pdf-page-resizer-uniform',
@@ -1551,7 +1551,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 50,
     features: ['mediabox-resizing', 'aspect-ratio-uniformity', 'aspect-centering', 'batch-rescaling'],
-    relatedTools: ['merge-pdf', 'crop-pdf', 'booklet-folding-simulator'],
+    relatedTools: ['merge-pdf', 'crop-pdf', 'booklet-folding-simulator', 'split-pdf'],
   },
   {
     id: 'handwriting-ink-contrast-booster',
@@ -1563,7 +1563,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['ink-extraction-filter', 'contrast-clahe', 'paper-background-bleach', 'signature-sharpening'],
-    relatedTools: ['signature-ink-optimizer', 'flatten-pdf', 'deep-sanitize'],
+    relatedTools: ['signature-ink-optimizer', 'flatten-pdf', 'deep-sanitize', 'compress-pdf'],
   },
   {
     id: 'pdf-spine-bookbinder',
@@ -1575,7 +1575,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['spine-thickness-model', 'wide-prepress-page-render', 'fold-folding-marks', '3d-binding-render'],
-    relatedTools: ['booklet-folding-simulator', 'page-numbers', 'pdf-page-resizer-uniform'],
+    relatedTools: ['booklet-folding-simulator', 'page-numbers', 'pdf-page-resizer-uniform', 'edit-pdf'],
   },
   {
     id: 'pdf-signature-anchor-helper',
@@ -1587,7 +1587,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['regex-pattern-locator', 'annot-link-injection', 'pulsing-hud-anchor', 'pre-signing-audit'],
-    relatedTools: ['sign-pdf', 'cert-cryptor', 'dead-link-debugger'],
+    relatedTools: ['sign-pdf', 'cert-cryptor', 'dead-link-debugger', 'encrypt-pdf'],
   },
   {
     id: 'pdf-lossless-slicer',
@@ -1599,7 +1599,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['clipping-path-slicing', 'vector-data-preservation', 'bounding-box-crop', 'file-size-downsize'],
-    relatedTools: ['crop-pdf', 'split-pdf', 'vector-extractor'],
+    relatedTools: ['crop-pdf', 'split-pdf', 'vector-extractor', 'merge-pdf'],
   },
   {
     id: 'pdf-scratchpad-canvas',
@@ -1611,7 +1611,7 @@ export const tools: Tool[] = [
     maxFileSize: DEFAULT_MAX_FILE_SIZE,
     maxFiles: 1,
     features: ['grid-margin-extension', 'ruled-scratchpad-draw', 'cornell-note-tiling', 'low-level-overlay-draw'],
-    relatedTools: ['edit-pdf', 'pdf-spine-bookbinder', 'interactive-toc-generator'],
+    relatedTools: ['edit-pdf', 'pdf-spine-bookbinder', 'interactive-toc-generator', 'sign-pdf'],
   },
   {
     id: 'photo-tiling-prepress',
@@ -1623,7 +1623,7 @@ export const tools: Tool[] = [
     maxFileSize: LARGE_FILE_SIZE,
     maxFiles: 20,
     features: ['tiling-matrix-calc', 'registration-cropmarks', 'idphoto-aspect-crop', 'prepress-grid-lock'],
-    relatedTools: ['passport-id-composer', 'jpg-to-pdf', 'pdf-page-resizer-uniform'],
+    relatedTools: ['passport-id-composer', 'jpg-to-pdf', 'pdf-page-resizer-uniform', 'merge-pdf'],
   },
 ];
 

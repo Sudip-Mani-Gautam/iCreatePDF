@@ -49,7 +49,7 @@ export default function PressPageClient({ locale }: PressPageClientProps) {
   const fastFacts = [
     {
       label: 'Client-Side Tools',
-      value: '67+',
+      value: '132',
       desc: 'Full-featured suite covering merge, compress, edit, OCR, sign, & convert',
       icon: Layers,
       color: 'text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40',

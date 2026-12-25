@@ -51,7 +51,7 @@ describe('i18n Property Tests', () => {
     });
     expect(getLocalizedPath('/pl/tools/merge-pdf', 'en')).toBe('/en/tools/merge-pdf');
     expect(getLocalizedPath('/zh-TW/tools/merge-pdf', 'pl')).toBe('/pl/tools/merge-pdf');
-    expect(getLocalizedPath('/pl', 'pl')).toBe('/pl/');
+    expect(getLocalizedPath('/pl', 'pl')).toBe('/pl');
     expect(getLocalizedPath('/plasma', 'pl')).toBe('/pl/plasma');
     expect(getLocalizedPath('tools/merge-pdf', 'pl')).toBe('/pl/tools/merge-pdf');
   });
@@ -315,8 +315,8 @@ describe('i18n Property Tests', () => {
         (locale) => {
           const localizedPath = getLocalizedPath('/', locale);
 
-          // Should be exactly /{locale}/
-          expect(localizedPath).toBe(`/${locale}/`);
+          // Should be exactly /{locale} (no trailing slash)
+          expect(localizedPath).toBe(`/${locale}`);
 
           return true;
         }

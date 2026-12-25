@@ -73,10 +73,7 @@ export function getLocaleFromPath(path: string): Locale | null {
 export function getLocalizedPath(path: string, locale: Locale): string {
   // Remove any existing locale prefix (must be followed by / or end of string)
   const cleanPath = path.replace(localePrefixPattern, '') || '/';
-  // Normalize the path - ensure it starts with / and handle empty paths
-  const normalizedPath = cleanPath === '/'
-    ? '/'
-    : `/${cleanPath.replace(/^\/+/, '')}`;
-  // Add the new locale prefix
-  return `/${locale}${normalizedPath === '/' ? '/' : normalizedPath}`;
+  // Normalize the path - strip leading/trailing slashes so localized paths have no trailing slash
+  const trimmed = cleanPath.replace(/^\/+|\/+$/g, '');
+  return trimmed ? `/${locale}/${trimmed}` : `/${locale}`;
 }

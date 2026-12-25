@@ -43,7 +43,7 @@ export default function LocalizedNotFound() {
             className="flex items-center gap-1.5 text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-lg border border-[hsl(var(--color-border))] hover:bg-[hsl(var(--color-muted))] transition-colors"
           >
             <Search className="w-3.5 h-3.5 text-muted-foreground" />
-            <span>Browse 132+ Tools</span>
+            <span>Browse 132 Tools</span>
           </Link>
         </div>
       </header>

@@ -70,7 +70,7 @@ export default function FounderPageClient({ locale }: FounderPageClientProps) {
       a: 'Traditional SaaS companies build backends because backends enable vendor lock-in, recurring subscriptions, and data harvesting. Client-side WebAssembly flips the script. By compiling native C++ and Rust PDF processing engines directly into browser bytecode, we achieve near-instant execution speed without running server farms. This means zero hosting overhead for storage, zero risk of data leaks from our end, and guaranteed privacy for users.',
     },
     {
-      q: 'What was the toughest technical hurdle in making 67+ tools work completely in-browser?',
+      q: 'What was the toughest technical hurdle in making 132 tools work completely in-browser?',
       a: 'Memory management and thread responsiveness. When someone drops a 300MB scanned PDF with hundreds of pages into a browser tab, a naïve JavaScript implementation will instantly choke and crash the tab. We had to architect an asynchronous Web Worker pipeline that streams binary byte arrays, manages ArrayBuffers cleanly, and uses OffscreenCanvas for rendering. The result is that heavy operations run smoothly in the background while the UI remains buttery smooth at 60 FPS.',
     },
     {

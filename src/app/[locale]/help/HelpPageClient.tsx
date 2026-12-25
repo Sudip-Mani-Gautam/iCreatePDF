@@ -218,7 +218,7 @@ export default function HelpPageClient({ locale }: HelpPageClientProps) {
     {
       key: 'faq-free',
       question: 'Is iCreatePDF really 100% free?',
-      answer: 'Yes, completely. There are no paywalls, no credits system, no daily usage caps, and no premium tier. All 67+ tools are available at no cost, with no registration required.',
+      answer: 'Yes, completely. There are no paywalls, no credits system, no daily usage caps, and no premium tier. All 132 tools are available at no cost, with no registration required.',
     },
     {
       key: 'faq-offline',
@@ -398,7 +398,7 @@ export default function HelpPageClient({ locale }: HelpPageClientProps) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   {[
-                    { step: '01', title: 'Open a Tool', desc: 'Browse the 67+ tools at icreatepdf.com/tools or search for what you need.', icon: <Search className="w-5 h-5" /> },
+                    { step: '01', title: 'Open a Tool', desc: 'Browse the 132 tools at icreatepdf.com/en/tools or search for what you need.', icon: <Search className="w-5 h-5" /> },
                     { step: '02', title: 'Drop Your File', desc: 'Drag & drop your PDF, image, or document directly onto the tool interface.', icon: <Upload className="w-5 h-5" /> },
                     { step: '03', title: 'Download Result', desc: 'Process and download the result instantly — everything stays on your device.', icon: <Download className="w-5 h-5" /> },
                   ].map((item) => (
@@ -469,7 +469,7 @@ export default function HelpPageClient({ locale }: HelpPageClientProps) {
                 </div>
 
                 <p className="text-[hsl(var(--color-muted-foreground))] leading-relaxed">
-                  iCreatePDF offers 67+ specialized PDF tools organized into six functional categories. All tools work offline, require no account, and process files locally.
+                  iCreatePDF offers 132 specialized PDF tools organized into six functional categories. All tools work offline, require no account, and process files locally.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -491,7 +491,7 @@ export default function HelpPageClient({ locale }: HelpPageClientProps) {
                 </div>
 
                 <Link href={`/${locale}/tools`} className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-md shadow-red-600/20 transition-all hover:scale-[1.02]">
-                  Browse All 67+ Tools <ArrowRight className="w-4 h-4" />
+                  Browse All 132 Tools <ArrowRight className="w-4 h-4" />
                 </Link>
               </section>
 
@@ -691,7 +691,7 @@ export default function HelpPageClient({ locale }: HelpPageClientProps) {
                     <CheckCircle2 className="w-4 h-4" /> 100% Offline Capable
                   </div>
                   <p className="text-sm text-zinc-300 leading-relaxed">
-                    Once iCreatePDF has loaded in your browser, all 67+ tools work completely offline. Turn on Airplane Mode, disconnect your router, or use it on a secure air-gapped machine — everything continues to work because all processing runs locally in your browser&rsquo;s WebAssembly engine.
+                    Once iCreatePDF has loaded in your browser, all 132 tools work completely offline. Turn on Airplane Mode, disconnect your router, or use it on a secure air-gapped machine — everything continues to work because all processing runs locally in your browser&rsquo;s WebAssembly engine.
                   </p>
                 </div>
 

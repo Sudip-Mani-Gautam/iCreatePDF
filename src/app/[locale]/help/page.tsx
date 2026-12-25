@@ -26,7 +26,7 @@ export async function generateMetadata({
     path: '/help',
     title: 'Help Center & Documentation | iCreatePDF — Free PDF Tools',
     description:
-      'Complete guide to iCreatePDF: learn how to use 67+ PDF tools, understand our zero-upload privacy architecture, explore workflows, and get support. All processing is 100% client-side and offline-capable.',
+      'Complete guide to iCreatePDF: learn how to use 132 PDF tools, understand our zero-upload privacy architecture, explore workflows, and get support. All processing is 100% client-side and offline-capable.',
     keywords: [
       'iCreatePDF help',
       'PDF tools guide',
@@ -84,7 +84,7 @@ export default async function HelpPage({ params }: HelpPageProps) {
     {
       question: 'Is iCreatePDF really 100% free?',
       answer:
-        'Yes, completely. There are no paywalls, no credits system, no daily usage caps, and no premium tier. All 67+ tools are available at no cost.',
+        'Yes, completely. There are no paywalls, no credits system, no daily usage caps, and no premium tier. All 132 tools are available at no cost.',
     },
   ]);
 
